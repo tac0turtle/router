@@ -1,5 +1,13 @@
-import { INPUT_WEIGHT, MIN_INTELLIGENCE_FLOOR, OUTPUT_WEIGHT } from "./config.js";
-import type { AAModel, ScatterPoint, Thresholds, TierName, TierThreshold, TrackedModel } from "./types.js";
+import { INPUT_WEIGHT, MIN_INTELLIGENCE_FLOOR, OUTPUT_WEIGHT, STATIC_THRESHOLDS } from "./config.js";
+import type {
+	AAModel,
+	ScatterPoint,
+	ShortlistReason,
+	Thresholds,
+	TierName,
+	TierThreshold,
+	TrackedModel,
+} from "./types.js";
 
 /** Compute blended cost: (3 * input + 1 * output) / 4 */
 export function blendedCost(inputPer1M: number, outputPer1M: number): number {
@@ -85,84 +93,22 @@ export function assignTiers(point: ScatterPoint, thresholds: Thresholds): TierNa
 	return tiers;
 }
 
-/** Check if thresholds are calibrated (at least one non-null value) */
-export function thresholdsCalibrated(thresholds: Thresholds): boolean {
-	return Object.values(thresholds.tiers).some(
-		(t) => t.maxBlendedCost != null || t.minIntelligence != null || ("minMathIndex" in t && t.minMathIndex != null),
-	);
-}
-
-/** Compute the value at a given percentile (0-1) from a sorted numeric array. */
-function percentile(sorted: number[], p: number): number {
-	if (sorted.length === 0) return 0;
-	const idx = p * (sorted.length - 1);
-	const lo = Math.floor(idx);
-	const hi = Math.ceil(idx);
-	if (lo === hi) return sorted[lo]!;
-	return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (idx - lo);
-}
-
 /**
- * Auto-calibrate tier thresholds from the scatter data distribution.
- *
- * Uses overlapping percentile bands so cost-effective models appear across
- * multiple tiers (creating a "mixture" rather than rigid partitions):
- *   simple:    cost <= P35, intel >= P5
- *   medium:    cost <= P60, intel >= P20
- *   complex:   cost <= P85, intel >= P40
- *   reasoning: cost <= P85, intel >= P40, math >= P30
- *   premium:   no cost cap, intel >= P70
- *
- * A cheap model with decent intelligence (e.g. MiniMax) qualifies for
- * simple, medium, complex, and reasoning — the ranking strategy within
- * each tier then determines its position in the fallback chain.
- *
- * Rounds to 2 decimal places for readability.
+ * Return static tier thresholds (v2: fixed, not auto-calibrated).
+ * Thresholds are based on semantic intent, not data distribution.
  */
-export function autoCalibrate(points: ScatterPoint[]): Thresholds {
-	const costs = points.map((p) => p.blendedCost).sort((a, b) => a - b);
-	const intels = points.map((p) => p.intelligenceIndex).sort((a, b) => a - b);
-	const maths = points
-		.filter((p) => p.mathIndex != null)
-		.map((p) => p.mathIndex!)
-		.sort((a, b) => a - b);
-
-	const r2 = (n: number) => Math.round(n * 100) / 100;
-
-	return {
-		calibration: {
-			method: "auto",
-			lastCalibrated: new Date().toISOString(),
-			modelCount: points.length,
-		},
-		tiers: {
-			simple: {
-				maxBlendedCost: r2(percentile(costs, 0.35)),
-				minIntelligence: r2(percentile(intels, 0.05)),
-			},
-			medium: {
-				maxBlendedCost: r2(percentile(costs, 0.6)),
-				minIntelligence: r2(percentile(intels, 0.2)),
-			},
-			complex: {
-				maxBlendedCost: r2(percentile(costs, 0.85)),
-				minIntelligence: r2(percentile(intels, 0.4)),
-			},
-			reasoning: {
-				maxBlendedCost: r2(percentile(costs, 0.85)),
-				minIntelligence: r2(percentile(intels, 0.4)),
-				minMathIndex: r2(percentile(maths, 0.3)),
-			},
-			premium: {
-				maxBlendedCost: null,
-				minIntelligence: r2(percentile(intels, 0.7)),
-			},
-		},
-	};
+export function getThresholds(): Thresholds {
+	return STATIC_THRESHOLDS;
 }
 
 /** Convert a scatter point to a TrackedModel */
-export function toTrackedModel(point: ScatterPoint, tiers: number[], onPareto: boolean): TrackedModel {
+export function toTrackedModel(
+	point: ScatterPoint,
+	tiers: number[],
+	onPareto: boolean,
+	shortlisted: boolean,
+	shortlistReason: ShortlistReason,
+): TrackedModel {
 	return {
 		provider: point.provider,
 		pricing: {
@@ -186,6 +132,8 @@ export function toTrackedModel(point: ScatterPoint, tiers: number[], onPareto: b
 		tiers,
 		onPareto,
 		status: "active",
+		shortlisted,
+		shortlistReason,
 	};
 }
 

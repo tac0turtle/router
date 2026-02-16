@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { CHANGELOG_DIR, MODELS_MD_PATH } from "./config.js";
 import { assignTiers, costEfficiency } from "./frontier.js";
-import type { Change, ChangeKind, Profile, ScatterPoint, Thresholds, TierName } from "./types.js";
+import type { Change, ChangeKind, Profile, ScatterPoint, ShortlistResult, Thresholds, TierName } from "./types.js";
 
 function filterChanges(changes: Change[], ...kinds: ChangeKind[]): Change[] {
 	const kindSet = new Set(kinds);
@@ -96,19 +96,25 @@ export async function saveChangelog(date: string, content: string): Promise<void
 
 const TIER_ORDER: TierName[] = ["simple", "medium", "complex", "reasoning", "premium"];
 
-function renderTierModels(tierName: TierName, models: ScatterPoint[], pareto: Set<string>): string[] {
+function renderTierModels(
+	tierName: TierName,
+	models: ScatterPoint[],
+	pareto: Set<string>,
+	shortlisted: Set<string>,
+): string[] {
 	if (models.length === 0) return [];
 	const lines = [
 		`### ${tierName}`,
 		"",
-		"| Model | Provider | Blended $/M | Intel | Code | Math | Tok/s | Pareto |",
-		"|-------|----------|------------|-------|------|------|-------|--------|",
+		"| Model | Provider | Blended $/M | Intel | Code | Math | Tok/s | Pareto | Shortlisted |",
+		"|-------|----------|------------|-------|------|------|-------|--------|-------------|",
 	];
 
 	for (const m of models) {
 		const pFlag = pareto.has(m.slug) ? "yes" : "";
+		const sFlag = shortlisted.has(m.slug) ? "yes" : "";
 		lines.push(
-			`| ${m.slug} | ${m.provider} | $${m.blendedCost.toFixed(3)} | ${m.intelligenceIndex} | ${m.codingIndex ?? "-"} | ${m.mathIndex ?? "-"} | ${m.speed?.toFixed(0) ?? "-"} | ${pFlag} |`,
+			`| ${m.slug} | ${m.provider} | $${m.blendedCost.toFixed(3)} | ${m.intelligenceIndex} | ${m.codingIndex ?? "-"} | ${m.mathIndex ?? "-"} | ${m.speed?.toFixed(0) ?? "-"} | ${pFlag} | ${sFlag} |`,
 		);
 	}
 
@@ -118,24 +124,26 @@ function renderTierModels(tierName: TierName, models: ScatterPoint[], pareto: Se
 
 /**
  * Generate a human-readable markdown summary of all models organized by tier.
- * Models are sorted by cost-efficiency within each tier.
+ * Shows shortlisted models prominently, with all qualifying models listed.
  */
 export function generateModelsSummary(
 	date: string,
 	scatter: ScatterPoint[],
 	pareto: ScatterPoint[],
 	thresholds: Thresholds,
+	shortlist: ShortlistResult,
 ): string {
 	const paretoSlugs = new Set(pareto.map((p) => p.slug));
+	const shortlistedSlugs = new Set(shortlist.shortlisted.keys());
 	const lines: string[] = [
 		`# Model Configuration — ${date}`,
 		"",
 		ATTRIBUTION,
 		"",
-		`${scatter.length} models evaluated, ${pareto.length} on Pareto frontier.`,
+		`${scatter.length} models evaluated, ${pareto.length} on Pareto frontier, ${shortlist.shortlisted.size} shortlisted for routing.`,
 		"",
-		"Models are assigned to every tier whose thresholds they meet (overlapping tiers),",
-		"then ranked by cost-efficiency within each tier.",
+		"Shortlisted models are eligible for routing chains.",
+		"Fixed tier thresholds (v2): not auto-calibrated from data distribution.",
 		"",
 	];
 
@@ -149,7 +157,7 @@ export function generateModelsSummary(
 
 		const desc = tierDescription(tierName, thresh);
 		lines.push(`${desc}`, "");
-		lines.push(...renderTierModels(tierName, tierModels, paretoSlugs));
+		lines.push(...renderTierModels(tierName, tierModels, paretoSlugs, shortlistedSlugs));
 	}
 
 	// Unassigned models (don't meet any tier threshold)
@@ -163,8 +171,9 @@ export function generateModelsSummary(
 	if (unassigned.length > 0) {
 		lines.push("### unassigned", "", "Models that don't meet any tier threshold:", "");
 		for (const m of unassigned) {
+			const sl = shortlistedSlugs.has(m.slug) ? " [SHORTLISTED]" : "";
 			lines.push(
-				`- **${m.slug}** (${m.provider}) — Intel: ${m.intelligenceIndex}, Cost: $${m.blendedCost.toFixed(3)}/M`,
+				`- **${m.slug}** (${m.provider}) — Intel: ${m.intelligenceIndex}, Cost: $${m.blendedCost.toFixed(3)}/M${sl}`,
 			);
 		}
 		lines.push("");

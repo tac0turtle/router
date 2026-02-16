@@ -64,6 +64,15 @@ export interface ModelPricing {
 
 export type ModelStatus = "active" | "candidate" | "unavailable";
 
+export type ShortlistReason =
+	| "pareto"
+	| "frontier_top15"
+	| "cheap_utility"
+	| "provider_diversity"
+	| `redundant_variant_of:${string}`
+	| `provider_cap:${string}`
+	| "not_selected";
+
 export interface TrackedModel {
 	provider: string;
 	pricing: ModelPricing;
@@ -75,6 +84,8 @@ export interface TrackedModel {
 	tiers: number[];
 	onPareto: boolean;
 	status: ModelStatus;
+	shortlisted: boolean;
+	shortlistReason: ShortlistReason;
 }
 
 export interface ExcludedModel {
@@ -105,6 +116,11 @@ export interface Profile {
 
 // --- Routing config (consumed by router implementations) ---
 
+export interface Orchestrator {
+	model: string;
+	fallback: string;
+}
+
 export interface RoutingTier {
 	primary: string;
 	fallback: string[];
@@ -113,6 +129,7 @@ export interface RoutingTier {
 export interface RoutingConfig {
 	profile: string;
 	generatedAt: string;
+	orchestrator: Orchestrator;
 	tiers: Record<TierName, RoutingTier>;
 }
 
@@ -124,17 +141,20 @@ export interface TierThreshold {
 	minMathIndex?: number | null;
 }
 
-export type CalibrationMethod = "auto" | "manual";
-
-export interface Calibration {
-	method: CalibrationMethod;
-	lastCalibrated: string;
-	modelCount: number;
+export interface Thresholds {
+	tiers: Record<TierName, TierThreshold>;
 }
 
-export interface Thresholds {
-	calibration?: Calibration;
-	tiers: Record<TierName, TierThreshold>;
+// --- Shortlist pipeline ---
+
+export interface ShortlistEntry {
+	slug: string;
+	reason: ShortlistReason;
+}
+
+export interface ShortlistResult {
+	shortlisted: Map<string, ShortlistReason>;
+	rejected: Map<string, ShortlistReason>;
 }
 
 // --- Frontier analysis ---

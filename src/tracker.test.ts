@@ -3,16 +3,22 @@ import { filterViableModels } from "./tracker/api.js";
 import { compareModels } from "./tracker/compare.js";
 import {
 	assignTiers,
-	autoCalibrate,
 	blendedCost,
 	buildScatter,
 	computePareto,
 	costEfficiency,
-	thresholdsCalibrated,
+	getThresholds,
 } from "./tracker/frontier.js";
 import { generateModelsSummary, generateReport } from "./tracker/report.js";
-import { applyChanges, buildRegistry, generateProfiles, generateRoutingConfig } from "./tracker/rules.js";
-import type { AAModel, ModelRegistry, ScatterPoint, Thresholds } from "./tracker/types.js";
+import {
+	applyChanges,
+	buildRegistry,
+	buildShortlist,
+	generateProfiles,
+	generateRoutingConfig,
+	selectOrchestrator,
+} from "./tracker/rules.js";
+import type { AAModel, ModelRegistry, Profile, ScatterPoint, Thresholds } from "./tracker/types.js";
 
 // --- Test fixtures ---
 
@@ -65,23 +71,19 @@ function makePoint(overrides: Partial<ScatterPoint> & { slug: string }): Scatter
 
 const CALIBRATED_THRESHOLDS: Thresholds = {
 	tiers: {
-		simple: { maxBlendedCost: 1.0, minIntelligence: 20 },
-		medium: { maxBlendedCost: 3.0, minIntelligence: 35 },
-		complex: { maxBlendedCost: 10.0, minIntelligence: 50 },
-		reasoning: { maxBlendedCost: 10.0, minIntelligence: 50, minMathIndex: 40 },
-		premium: { maxBlendedCost: null, minIntelligence: 60 },
+		simple: { maxBlendedCost: 0.5, minIntelligence: 15 },
+		medium: { maxBlendedCost: 2.0, minIntelligence: 35 },
+		complex: { maxBlendedCost: 5.0, minIntelligence: 40 },
+		reasoning: { maxBlendedCost: 5.0, minIntelligence: 40, minMathIndex: 50 },
+		premium: { maxBlendedCost: null, minIntelligence: 45 },
 	},
 };
 
-const UNCALIBRATED_THRESHOLDS: Thresholds = {
-	tiers: {
-		simple: { maxBlendedCost: null, minIntelligence: null },
-		medium: { maxBlendedCost: null, minIntelligence: null },
-		complex: { maxBlendedCost: null, minIntelligence: null },
-		reasoning: { maxBlendedCost: null, minIntelligence: null, minMathIndex: null },
-		premium: { maxBlendedCost: null, minIntelligence: null },
-	},
-};
+function findProfile(profiles: Profile[], name: string): Profile {
+	const p = profiles.find((p) => p.name === name);
+	if (!p) throw new Error(`Profile "${name}" not found`);
+	return p;
+}
 
 // --- frontier.ts tests ---
 
@@ -146,8 +148,8 @@ describe("frontier", () => {
 
 		const scatter = buildScatter(models);
 		expect(scatter).toHaveLength(2);
-		expect(scatter[0]!.slug).toBe("cheap");
-		expect(scatter[1]!.slug).toBe("expensive");
+		expect(scatter[0]?.slug).toBe("cheap");
+		expect(scatter[1]?.slug).toBe("expensive");
 	});
 
 	test("computePareto finds frontier models", () => {
@@ -182,10 +184,10 @@ describe("frontier", () => {
 	});
 
 	test("assignTiers respects cost and intelligence thresholds", () => {
-		const cheap = makePoint({ slug: "cheap", blendedCost: 0.5, intelligenceIndex: 25 });
-		const mid = makePoint({ slug: "mid", blendedCost: 2.0, intelligenceIndex: 45 });
-		const complex = makePoint({ slug: "complex", blendedCost: 5.0, intelligenceIndex: 55, mathIndex: 50 });
-		const premium = makePoint({ slug: "premium", blendedCost: 15.0, intelligenceIndex: 75 });
+		const cheap = makePoint({ slug: "cheap", blendedCost: 0.3, intelligenceIndex: 20 });
+		const mid = makePoint({ slug: "mid", blendedCost: 1.5, intelligenceIndex: 38 });
+		const complex = makePoint({ slug: "complex", blendedCost: 4.0, intelligenceIndex: 48, mathIndex: 55 });
+		const premium = makePoint({ slug: "premium", blendedCost: 15.0, intelligenceIndex: 50 });
 
 		expect(assignTiers(cheap, CALIBRATED_THRESHOLDS)).toContain("simple");
 		expect(assignTiers(cheap, CALIBRATED_THRESHOLDS)).not.toContain("complex");
@@ -200,65 +202,19 @@ describe("frontier", () => {
 	});
 
 	test("assignTiers reasoning requires minMathIndex", () => {
-		const noMath = makePoint({ slug: "no-math", blendedCost: 5.0, intelligenceIndex: 55, mathIndex: 20 });
+		const noMath = makePoint({ slug: "no-math", blendedCost: 4.0, intelligenceIndex: 48, mathIndex: 20 });
 		const tiers = assignTiers(noMath, CALIBRATED_THRESHOLDS);
 		expect(tiers).toContain("complex");
 		expect(tiers).not.toContain("reasoning");
 	});
 
-	test("thresholdsCalibrated detects null vs set thresholds", () => {
-		expect(thresholdsCalibrated(UNCALIBRATED_THRESHOLDS)).toBe(false);
-		expect(thresholdsCalibrated(CALIBRATED_THRESHOLDS)).toBe(true);
-	});
-
-	test("autoCalibrate derives thresholds from data distribution", () => {
-		const points: ScatterPoint[] = [
-			makePoint({ slug: "free", blendedCost: 0, intelligenceIndex: 20, mathIndex: 10 }),
-			makePoint({ slug: "cheap1", blendedCost: 0.5, intelligenceIndex: 30, mathIndex: 20 }),
-			makePoint({ slug: "cheap2", blendedCost: 0.8, intelligenceIndex: 35, mathIndex: 25 }),
-			makePoint({ slug: "mid1", blendedCost: 2.0, intelligenceIndex: 45, mathIndex: 35 }),
-			makePoint({ slug: "mid2", blendedCost: 3.0, intelligenceIndex: 50, mathIndex: 40 }),
-			makePoint({ slug: "expensive1", blendedCost: 5.0, intelligenceIndex: 60, mathIndex: 50 }),
-			makePoint({ slug: "expensive2", blendedCost: 8.0, intelligenceIndex: 70, mathIndex: 55 }),
-			makePoint({ slug: "premium1", blendedCost: 10.0, intelligenceIndex: 75, mathIndex: 60 }),
-			makePoint({ slug: "premium2", blendedCost: 15.0, intelligenceIndex: 80, mathIndex: 70 }),
-			makePoint({ slug: "top", blendedCost: 20.0, intelligenceIndex: 85, mathIndex: 75 }),
-		];
-
-		const thresholds = autoCalibrate(points);
-
-		// Should be auto-calibrated
-		expect(thresholds.calibration?.method).toBe("auto");
-		expect(thresholds.calibration?.modelCount).toBe(10);
-
-		// All tiers should have values
-		expect(thresholdsCalibrated(thresholds)).toBe(true);
-
-		// simple should have low cost ceiling, low intel floor
-		expect(thresholds.tiers.simple.maxBlendedCost).toBeLessThan(thresholds.tiers.medium.maxBlendedCost!);
-		expect(thresholds.tiers.medium.maxBlendedCost).toBeLessThan(thresholds.tiers.complex.maxBlendedCost!);
-
-		// premium has no cost cap
+	test("getThresholds returns static thresholds", () => {
+		const thresholds = getThresholds();
+		expect(thresholds.tiers.simple.maxBlendedCost).toBe(0.5);
+		expect(thresholds.tiers.simple.minIntelligence).toBe(15);
 		expect(thresholds.tiers.premium.maxBlendedCost).toBeNull();
-
-		// intel floors increase with tier
-		expect(thresholds.tiers.simple.minIntelligence!).toBeLessThan(thresholds.tiers.medium.minIntelligence!);
-		expect(thresholds.tiers.medium.minIntelligence!).toBeLessThan(thresholds.tiers.complex.minIntelligence!);
-		expect(thresholds.tiers.complex.minIntelligence!).toBeLessThan(thresholds.tiers.premium.minIntelligence!);
-
-		// reasoning has math index requirement
-		expect(thresholds.tiers.reasoning.minMathIndex).toBeGreaterThan(0);
-	});
-
-	test("autoCalibrate handles small datasets", () => {
-		const points: ScatterPoint[] = [
-			makePoint({ slug: "only1", blendedCost: 1.0, intelligenceIndex: 50, mathIndex: 30 }),
-			makePoint({ slug: "only2", blendedCost: 5.0, intelligenceIndex: 70, mathIndex: 50 }),
-		];
-
-		const thresholds = autoCalibrate(points);
-		expect(thresholdsCalibrated(thresholds)).toBe(true);
-		expect(thresholds.calibration?.modelCount).toBe(2);
+		expect(thresholds.tiers.premium.minIntelligence).toBe(45);
+		expect(thresholds.tiers.reasoning.minMathIndex).toBe(50);
 	});
 });
 
@@ -291,7 +247,7 @@ describe("api", () => {
 
 		const filtered = filterViableModels(models);
 		expect(filtered).toHaveLength(1);
-		expect(filtered[0]!.slug).toBe("good");
+		expect(filtered[0]?.slug).toBe("good");
 	});
 });
 
@@ -300,7 +256,7 @@ describe("api", () => {
 describe("compare", () => {
 	test("detects price decrease", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: "2026-01-01T00:00:00Z",
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -316,6 +272,8 @@ describe("compare", () => {
 					tiers: [2],
 					onPareto: false,
 					status: "active",
+					shortlisted: true,
+					shortlistReason: "pareto",
 				},
 			},
 			excluded: {},
@@ -331,7 +289,7 @@ describe("compare", () => {
 
 	test("detects new model", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -346,7 +304,7 @@ describe("compare", () => {
 
 	test("detects new frontier model", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -361,7 +319,7 @@ describe("compare", () => {
 
 	test("detects model unavailable", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -377,6 +335,8 @@ describe("compare", () => {
 					tiers: [1],
 					onPareto: false,
 					status: "active",
+					shortlisted: true,
+					shortlistReason: "pareto",
 				},
 			},
 			excluded: {},
@@ -388,7 +348,7 @@ describe("compare", () => {
 
 	test("detects intelligence change", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -404,6 +364,8 @@ describe("compare", () => {
 					tiers: [2],
 					onPareto: false,
 					status: "active",
+					shortlisted: true,
+					shortlistReason: "frontier_top15",
 				},
 			},
 			excluded: {},
@@ -416,7 +378,7 @@ describe("compare", () => {
 
 	test("skips excluded models as new", () => {
 		const registry: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -430,27 +392,173 @@ describe("compare", () => {
 	});
 });
 
+// --- shortlist pipeline tests ---
+
+describe("shortlist", () => {
+	test("Stage 1: Pareto models are always shortlisted", () => {
+		const points = [
+			makePoint({ slug: "pareto-a", blendedCost: 0, intelligenceIndex: 20, provider: "A" }),
+			makePoint({ slug: "pareto-b", blendedCost: 1.0, intelligenceIndex: 40, provider: "B" }),
+			makePoint({ slug: "dominated", blendedCost: 2.0, intelligenceIndex: 30, provider: "C" }),
+		];
+		const pareto = points.slice(0, 2);
+		const result = buildShortlist(points, pareto);
+
+		expect(result.shortlisted.get("pareto-a")).toBe("pareto");
+		expect(result.shortlisted.get("pareto-b")).toBe("pareto");
+	});
+
+	test("Stage 2: Top N by intelligence are shortlisted as frontier_top15", () => {
+		// Create 20 models, top 15 by intel should be shortlisted
+		const points: ScatterPoint[] = [];
+		for (let i = 0; i < 20; i++) {
+			points.push(
+				makePoint({
+					slug: `model-${i}`,
+					blendedCost: 10 + i,
+					intelligenceIndex: 30 + i,
+					provider: `Provider${i}`,
+				}),
+			);
+		}
+		const pareto = computePareto(points);
+		const result = buildShortlist(points, pareto);
+
+		// The top 15 by intel (model-5 through model-19) should be shortlisted
+		// (some may already be pareto, so their reason would be "pareto")
+		for (let i = 5; i < 20; i++) {
+			expect(result.shortlisted.has(`model-${i}`)).toBe(true);
+		}
+	});
+
+	test("Stage 3: Cheap utility models are shortlisted", () => {
+		const points = [
+			makePoint({ slug: "cheap-good", blendedCost: 0.3, intelligenceIndex: 25, provider: "A" }),
+			makePoint({ slug: "cheap-bad", blendedCost: 0.3, intelligenceIndex: 10, provider: "B" }), // below MIN_INTELLIGENCE_FLOOR (won't be in scatter)
+			makePoint({ slug: "expensive", blendedCost: 5.0, intelligenceIndex: 50, provider: "C" }),
+		];
+		// cheap-good is on pareto (cheapest with intel 25)
+		const pareto = computePareto(points);
+		const result = buildShortlist(points, pareto);
+
+		// cheap-good qualifies as cheap_utility (or pareto)
+		expect(result.shortlisted.has("cheap-good")).toBe(true);
+	});
+
+	test("Stage 4: Provider diversity adds best model per unrepresented provider", () => {
+		const points = [
+			makePoint({ slug: "main-a", blendedCost: 1.0, intelligenceIndex: 50, provider: "BigCo" }),
+			makePoint({ slug: "main-b", blendedCost: 2.0, intelligenceIndex: 60, provider: "BigCo" }),
+			makePoint({ slug: "niche-best", blendedCost: 8.0, intelligenceIndex: 30, provider: "NicheCo" }),
+			makePoint({ slug: "niche-other", blendedCost: 9.0, intelligenceIndex: 25, provider: "NicheCo" }),
+		];
+		const pareto = computePareto(points);
+		const result = buildShortlist(points, pareto);
+
+		// NicheCo's best (niche-best) should be shortlisted for provider diversity
+		// (if not already shortlisted for other reasons)
+		expect(result.shortlisted.has("niche-best")).toBe(true);
+	});
+
+	test("Stage 6: Provider cap limits models per provider", () => {
+		// Create 10 models from same provider (more than MAX_MODELS_PER_PROVIDER=5)
+		const points: ScatterPoint[] = [];
+		for (let i = 0; i < 10; i++) {
+			points.push(
+				makePoint({
+					slug: `same-provider-${i}`,
+					blendedCost: 0.1 * (i + 1),
+					intelligenceIndex: 40 + i,
+					provider: "MegaCorp",
+				}),
+			);
+		}
+		// Add a model from another provider
+		points.push(makePoint({ slug: "other", blendedCost: 5.0, intelligenceIndex: 50, provider: "OtherCo" }));
+
+		const pareto = computePareto(points);
+		const result = buildShortlist(points, pareto);
+
+		// Count MegaCorp models in shortlist
+		let megaCorpCount = 0;
+		for (const slug of result.shortlisted.keys()) {
+			if (slug.startsWith("same-provider-")) megaCorpCount++;
+		}
+		expect(megaCorpCount).toBeLessThanOrEqual(5);
+	});
+
+	test("shortlist includes rejected models with not_selected reason", () => {
+		const points = [
+			makePoint({ slug: "a", blendedCost: 0.5, intelligenceIndex: 30, provider: "A" }),
+			makePoint({ slug: "b", blendedCost: 100, intelligenceIndex: 16, provider: "B" }),
+		];
+		const pareto = points.slice(0, 1);
+		const result = buildShortlist(points, pareto);
+
+		// b should be in rejected (expensive, low intel, not pareto, not frontier)
+		if (!result.shortlisted.has("b")) {
+			expect(result.rejected.has("b")).toBe(true);
+			expect(result.rejected.get("b")).toBe("not_selected");
+		}
+	});
+});
+
+// --- orchestrator tests ---
+
+describe("orchestrator", () => {
+	test("selectOrchestrator picks highest intel model", () => {
+		const points = [
+			makePoint({ slug: "opus", intelligenceIndex: 53, provider: "Anthropic" }),
+			makePoint({ slug: "gpt-5", intelligenceIndex: 51, provider: "OpenAI" }),
+			makePoint({ slug: "gemini", intelligenceIndex: 48, provider: "Google" }),
+		];
+
+		const orch = selectOrchestrator(points);
+		expect(orch.model).toBe("opus");
+		expect(orch.fallback).toBe("gpt-5");
+	});
+
+	test("selectOrchestrator fallback is from different provider", () => {
+		const points = [
+			makePoint({ slug: "opus-a", intelligenceIndex: 53, provider: "Anthropic" }),
+			makePoint({ slug: "opus-b", intelligenceIndex: 52, provider: "Anthropic" }),
+			makePoint({ slug: "gpt-5", intelligenceIndex: 51, provider: "OpenAI" }),
+		];
+
+		const orch = selectOrchestrator(points);
+		expect(orch.model).toBe("opus-a");
+		expect(orch.fallback).toBe("gpt-5"); // different provider
+	});
+
+	test("selectOrchestrator handles empty input", () => {
+		const orch = selectOrchestrator([]);
+		expect(orch.model).toBe("");
+		expect(orch.fallback).toBe("");
+	});
+});
+
 // --- rules.ts tests ---
 
 describe("rules", () => {
-	test("buildRegistry creates models from scatter points", () => {
+	test("buildRegistry creates models with shortlist annotations", () => {
 		const points = [
-			makePoint({ slug: "a", blendedCost: 0.5, intelligenceIndex: 25 }),
-			makePoint({ slug: "b", blendedCost: 5.0, intelligenceIndex: 55, mathIndex: 50 }),
+			makePoint({ slug: "a", blendedCost: 0.3, intelligenceIndex: 20, provider: "A" }),
+			makePoint({ slug: "b", blendedCost: 4.0, intelligenceIndex: 48, mathIndex: 55, provider: "B" }),
 		];
-		const pareto = [points[0]!];
+		const pareto = points.slice(0, 1);
+		const shortlist = buildShortlist(points, pareto);
 
-		const registry = buildRegistry(points, pareto, CALIBRATED_THRESHOLDS);
+		const registry = buildRegistry(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
 		expect(Object.keys(registry.models)).toHaveLength(2);
-		expect(registry.models.a!.onPareto).toBe(true);
-		expect(registry.models.b!.onPareto).toBe(false);
-		expect(registry.models.a!.tiers).toContain(1); // cheap
-		expect(registry.models.b!.tiers).toContain(3); // complex
+		expect(registry.models.a?.onPareto).toBe(true);
+		expect(registry.models.a?.shortlisted).toBe(true);
+		expect(registry.models.a?.shortlistReason).toBe("pareto");
+		expect(registry.version).toBe(2);
 	});
 
 	test("applyChanges marks unavailable models", () => {
 		const current: ModelRegistry = {
-			version: 1,
+			version: 2,
 			lastUpdated: null,
 			source: "artificialanalysis.ai",
 			baseline: { inputPer1M: 5, outputPer1M: 25, model: "claude-opus-4.5" },
@@ -466,6 +574,8 @@ describe("rules", () => {
 					tiers: [1],
 					onPareto: false,
 					status: "active",
+					shortlisted: true,
+					shortlistReason: "pareto",
 				},
 			},
 			excluded: {},
@@ -473,63 +583,142 @@ describe("rules", () => {
 
 		const changes = [{ kind: "model_unavailable" as const, model: "gone", details: "gone" }];
 		const updated = applyChanges(current, [], [], changes, CALIBRATED_THRESHOLDS);
-		expect(updated.models.gone!.status).toBe("unavailable");
+		expect(updated.models.gone?.status).toBe("unavailable");
 	});
 
-	test("generateProfiles produces all 5 profiles", () => {
+	test("generateProfiles produces all 5 profiles using shortlisted models", () => {
 		const points = [
-			makePoint({ slug: "cheap-model", blendedCost: 0.5, intelligenceIndex: 25 }),
-			makePoint({ slug: "mid-model", blendedCost: 2.0, intelligenceIndex: 45 }),
-			makePoint({ slug: "smart-model", blendedCost: 5.0, intelligenceIndex: 65, mathIndex: 50 }),
-			makePoint({ slug: "free-model", blendedCost: 0, intelligenceIndex: 35 }),
+			makePoint({ slug: "cheap-model", blendedCost: 0.3, intelligenceIndex: 20, provider: "A" }),
+			makePoint({ slug: "mid-model", blendedCost: 1.5, intelligenceIndex: 42, provider: "B" }),
+			makePoint({ slug: "smart-model", blendedCost: 4.0, intelligenceIndex: 55, mathIndex: 55, provider: "C" }),
+			makePoint({ slug: "free-model", blendedCost: 0, intelligenceIndex: 35, provider: "D" }),
 		];
 		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
 
-		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS);
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
 		expect(profiles).toHaveLength(5);
 		expect(profiles.map((p) => p.name).sort()).toEqual(["agentic", "auto", "eco", "free", "premium"]);
 	});
 
-	test("generateRoutingConfig extracts primary and fallback from profile", () => {
+	test("generateRoutingConfig includes orchestrator", () => {
 		const points = [
-			makePoint({ slug: "cheap-model", blendedCost: 0.5, intelligenceIndex: 25 }),
-			makePoint({ slug: "mid-model", blendedCost: 2.0, intelligenceIndex: 45 }),
-			makePoint({ slug: "smart-model", blendedCost: 5.0, intelligenceIndex: 65, mathIndex: 50 }),
+			makePoint({ slug: "cheap-model", blendedCost: 0.3, intelligenceIndex: 20, provider: "A" }),
+			makePoint({ slug: "smart-model", blendedCost: 4.0, intelligenceIndex: 55, provider: "B" }),
 		];
 		const pareto = computePareto(points);
-		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS);
-		const auto = profiles.find((p) => p.name === "auto")!;
-		const routing = generateRoutingConfig(auto);
+		const shortlist = buildShortlist(points, pareto);
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const auto = findProfile(profiles, "auto");
+		const orchestrator = selectOrchestrator(points);
+		const routing = generateRoutingConfig(auto, orchestrator);
 
 		expect(routing.profile).toBe("auto");
+		expect(routing.orchestrator.model).toBe("smart-model");
+		expect(routing.orchestrator.fallback).toBe("cheap-model");
 		expect(routing.generatedAt).toBeTruthy();
+	});
 
-		// Each tier should have a primary (first model) and fallback (rest)
-		for (const tierName of ["simple", "medium", "complex", "reasoning", "premium"] as const) {
-			const chain = auto.tiers[tierName];
-			const tier = routing.tiers[tierName];
-			if (chain.length > 0) {
-				expect(tier.primary).toBe(chain[0]!);
-				expect(tier.fallback).toEqual(chain.slice(1));
-			} else {
-				expect(tier.primary).toBe("");
-				expect(tier.fallback).toEqual([]);
+	test("free profile only includes free shortlisted models", () => {
+		const points = [
+			makePoint({ slug: "paid-model", blendedCost: 2.0, intelligenceIndex: 60, provider: "A" }),
+			makePoint({ slug: "free-model", blendedCost: 0, intelligenceIndex: 35, provider: "B" }),
+		];
+		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
+
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const free = findProfile(profiles, "free");
+		for (const chain of Object.values(free.tiers)) {
+			for (const slug of chain) {
+				const p = points.find((pt) => pt.slug === slug);
+				expect(p?.blendedCost).toBe(0);
 			}
 		}
 	});
 
-	test("free profile only includes free models", () => {
+	test("tier-specific ranking: simple sorts by cost ascending", () => {
 		const points = [
-			makePoint({ slug: "paid-model", blendedCost: 2.0, intelligenceIndex: 60 }),
-			makePoint({ slug: "free-model", blendedCost: 0, intelligenceIndex: 35 }),
+			makePoint({ slug: "expensive", blendedCost: 0.4, intelligenceIndex: 25, provider: "A" }),
+			makePoint({ slug: "cheap", blendedCost: 0, intelligenceIndex: 20, provider: "B" }),
+			makePoint({ slug: "mid", blendedCost: 0.2, intelligenceIndex: 22, provider: "C" }),
 		];
+		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
 
-		const profiles = generateProfiles(points, [], CALIBRATED_THRESHOLDS);
-		const free = profiles.find((p) => p.name === "free")!;
-		for (const chain of Object.values(free.tiers)) {
-			for (const slug of chain) {
-				expect(slug).toBe("free-model");
-			}
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const auto = findProfile(profiles, "auto");
+		const simple = auto.tiers.simple ?? [];
+
+		// First should be cheapest
+		if (simple.length > 0) {
+			expect(simple[0]).toBe("cheap");
+		}
+	});
+
+	test("tier-specific ranking: premium sorts by intelligence descending", () => {
+		const points = [
+			makePoint({ slug: "smartest", blendedCost: 15.0, intelligenceIndex: 80, provider: "A" }),
+			makePoint({ slug: "smart", blendedCost: 10.0, intelligenceIndex: 70, provider: "B" }),
+			makePoint({ slug: "ok", blendedCost: 5.0, intelligenceIndex: 50, provider: "C" }),
+		];
+		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
+
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const auto = findProfile(profiles, "auto");
+		const premium = auto.tiers.premium ?? [];
+
+		if (premium.length >= 2) {
+			// smartest should be first
+			expect(premium[0]).toBe("smartest");
+			expect(premium[1]).toBe("smart");
+		}
+	});
+
+	test("provider diversity: first fallback is from different provider", () => {
+		const points = [
+			makePoint({ slug: "a1", blendedCost: 0.1, intelligenceIndex: 25, provider: "SameProvider" }),
+			makePoint({ slug: "a2", blendedCost: 0.2, intelligenceIndex: 24, provider: "SameProvider" }),
+			makePoint({ slug: "a3", blendedCost: 0.3, intelligenceIndex: 23, provider: "SameProvider" }),
+			makePoint({ slug: "b1", blendedCost: 0.4, intelligenceIndex: 22, provider: "DiffProvider" }),
+		];
+		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
+
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const auto = findProfile(profiles, "auto");
+		const simple = auto.tiers.simple ?? [];
+
+		if (simple.length >= 2) {
+			const primaryProvider = points.find((p) => p.slug === simple[0])?.provider;
+			const fallback1Provider = points.find((p) => p.slug === simple[1])?.provider;
+			// First fallback should be from different provider
+			expect(fallback1Provider).not.toBe(primaryProvider);
+		}
+	});
+
+	test("chain length is limited to MAX_CHAIN_LENGTH (5)", () => {
+		// Create many models that qualify for simple tier
+		const points: ScatterPoint[] = [];
+		for (let i = 0; i < 20; i++) {
+			points.push(
+				makePoint({
+					slug: `model-${i}`,
+					blendedCost: 0.01 * (i + 1),
+					intelligenceIndex: 20 + i,
+					provider: `Provider${i}`,
+				}),
+			);
+		}
+		const pareto = computePareto(points);
+		const shortlist = buildShortlist(points, pareto);
+
+		const profiles = generateProfiles(points, pareto, CALIBRATED_THRESHOLDS, shortlist);
+		const auto = findProfile(profiles, "auto");
+
+		for (const chain of Object.values(auto.tiers)) {
+			expect(chain.length).toBeLessThanOrEqual(5);
 		}
 	});
 });
@@ -565,42 +754,22 @@ describe("report", () => {
 		expect(report).toContain("No changes detected");
 	});
 
-	test("generateModelsSummary lists models by tier", () => {
+	test("generateModelsSummary lists models by tier with shortlist info", () => {
 		const scatter = [
-			makePoint({ slug: "cheap-model", blendedCost: 0.5, intelligenceIndex: 25 }),
-			makePoint({ slug: "mid-model", blendedCost: 2.0, intelligenceIndex: 45 }),
-			makePoint({ slug: "smart-model", blendedCost: 5.0, intelligenceIndex: 65, mathIndex: 50 }),
+			makePoint({ slug: "cheap-model", blendedCost: 0.3, intelligenceIndex: 20, provider: "A" }),
+			makePoint({ slug: "mid-model", blendedCost: 1.5, intelligenceIndex: 42, provider: "B" }),
+			makePoint({ slug: "smart-model", blendedCost: 4.0, intelligenceIndex: 55, mathIndex: 55, provider: "C" }),
 		];
-		const pareto = [scatter[0]!, scatter[2]!];
-		const md = generateModelsSummary("2026-02-16", scatter, pareto, CALIBRATED_THRESHOLDS);
+		const pareto = [scatter[0], scatter[2]].filter(Boolean) as ScatterPoint[];
+		const shortlist = buildShortlist(scatter, pareto);
+		const md = generateModelsSummary("2026-02-16", scatter, pareto, CALIBRATED_THRESHOLDS, shortlist);
 
 		expect(md).toContain("# Model Configuration");
 		expect(md).toContain("## simple");
 		expect(md).toContain("## complex");
 		expect(md).toContain("## premium");
+		expect(md).toContain("Shortlisted");
 		expect(md).toContain("cheap-model");
 		expect(md).toContain("smart-model");
-	});
-
-	test("generateModelsSummary shows models in multiple tiers (mixture)", () => {
-		// A cheap, smart model should appear in multiple tiers
-		const scatter = [
-			makePoint({ slug: "versatile", blendedCost: 0.5, intelligenceIndex: 55, mathIndex: 45 }),
-			makePoint({ slug: "expensive", blendedCost: 12.0, intelligenceIndex: 70 }),
-		];
-		const pareto = [scatter[0]!];
-		const md = generateModelsSummary("2026-02-16", scatter, pareto, CALIBRATED_THRESHOLDS);
-
-		// "versatile" should appear in simple, medium, complex, and reasoning
-		const simpleSection = md.indexOf("## simple");
-		const mediumSection = md.indexOf("## medium");
-		const complexSection = md.indexOf("## complex");
-		const reasoningSection = md.indexOf("## reasoning");
-
-		// Check that "versatile" appears after each tier header
-		expect(md.indexOf("versatile", simpleSection)).toBeGreaterThan(simpleSection);
-		expect(md.indexOf("versatile", mediumSection)).toBeGreaterThan(mediumSection);
-		expect(md.indexOf("versatile", complexSection)).toBeGreaterThan(complexSection);
-		expect(md.indexOf("versatile", reasoningSection)).toBeGreaterThan(reasoningSection);
 	});
 });

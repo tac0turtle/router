@@ -95,37 +95,6 @@ bun run lint:fix    # biome check --write
 
 Requires `AA_API_KEY` set as a repository secret.
 
-## Project structure
-
-```
-config/
-  routing.json             # Active routing table: primary + fallback per tier (consumed by router)
-  models.json              # Model registry (pricing, intelligence, tiers, Pareto status)
-  MODELS.md                # Human-readable summary: all models organized by tier
-  thresholds.json          # Tier boundaries (auto-calibrated or manual override)
-  profiles/
-    auto.json              # Pareto-optimal cost efficiency
-    eco.json               # Minimize cost, relaxed intelligence floor
-    premium.json           # Maximize intelligence, no cost ceiling
-    agentic.json           # Weighted for coding index + tool-use
-    free.json              # Free models only
-  changelog/
-    YYYY-MM-DD.md          # Weekly diff reports
-
-src/tracker/
-  types.ts                 # All type definitions
-  config.ts                # Constants, env vars, CLI parsing
-  api.ts                   # AA API client + local file cache
-  frontier.ts              # Blended cost, scatter, Pareto frontier, auto-calibration
-  compare.ts               # Diff engine (price, intelligence, frontier changes)
-  rules.ts                 # Registry builder, change applicator, profile generator
-  updater.ts               # JSON read/write for config files
-  report.ts                # Changelog markdown generator
-  index.ts                 # CLI entrypoint
-
-src/tracker.test.ts        # Tests
-```
-
 ## Data attribution
 
 Model benchmarks, pricing, and performance data provided by [Artificial Analysis](https://artificialanalysis.ai/).

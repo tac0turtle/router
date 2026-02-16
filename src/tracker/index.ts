@@ -1,9 +1,17 @@
 import { fetchModels, filterViableModels } from "./api.js";
 import { compareModels } from "./compare.js";
 import { parseArgs } from "./config.js";
-import { autoCalibrate, buildScatter, computePareto, formatScatterTable, thresholdsCalibrated } from "./frontier.js";
+import { buildScatter, computePareto, formatScatterTable, getThresholds } from "./frontier.js";
 import { generateModelsSummary, generateReport, saveChangelog, saveModelsSummary } from "./report.js";
-import { applyChanges, buildRegistry, generateProfiles, generateRoutingConfig } from "./rules.js";
+import {
+	annotateShortlist,
+	applyChanges,
+	buildRegistry,
+	buildShortlist,
+	generateProfiles,
+	generateRoutingConfig,
+	selectOrchestrator,
+} from "./rules.js";
 import type { Thresholds } from "./types.js";
 import {
 	loadRegistry,
@@ -26,26 +34,34 @@ function formatThresholdsSummary(thresholds: Thresholds): string {
 	return lines.join("\n");
 }
 
-async function resolveThresholds(scatter: ReturnType<typeof buildScatter>, mode: string): Promise<Thresholds> {
-	const stored = await loadThresholds();
-	const isManual = stored.calibration?.method === "manual";
-	const isCalibrated = thresholdsCalibrated(stored);
-
-	// Manual overrides are always respected
-	if (isManual && isCalibrated) {
-		console.log("[tracker] Using manual thresholds");
-		return stored;
+async function resolveThresholds(mode: string): Promise<Thresholds> {
+	let stored: Thresholds | null = null;
+	try {
+		stored = await loadThresholds();
+	} catch {
+		// No stored thresholds — use static defaults
 	}
 
-	// Auto-calibrate from data
-	console.log("[tracker] Auto-calibrating thresholds from data distribution...");
-	const thresholds = autoCalibrate(scatter);
+	// Check if stored thresholds were manually overridden
+	// v2: static by default, but allow manual overrides in thresholds.json
+	if (stored) {
+		const raw = stored as unknown as Record<string, unknown>;
+		if ("calibration" in raw) {
+			const cal = raw.calibration as { method?: string } | undefined;
+			if (cal?.method === "manual") {
+				console.log("[tracker] Using manual threshold overrides from config/thresholds.json");
+				return stored;
+			}
+		}
+	}
+
+	// Use static thresholds (v2 default)
+	const thresholds = getThresholds();
+	console.log("[tracker] Using static tier thresholds (v2):");
 	console.log(formatThresholdsSummary(thresholds));
 
-	// Persist auto-calibrated thresholds on save
 	if (mode === "save") {
 		await saveThresholds(thresholds);
-		console.log("[tracker] Saved auto-calibrated thresholds to config/thresholds.json");
 	}
 
 	return thresholds;
@@ -72,16 +88,27 @@ async function main(): Promise<void> {
 		console.log("\n=== Pareto Frontier ===\n");
 		console.log(formatScatterTable(pareto, pareto));
 
-		const auto = autoCalibrate(scatter);
-		console.log("\n=== Auto-Calibrated Thresholds ===\n");
-		console.log(formatThresholdsSummary(auto));
+		const thresholds = getThresholds();
+		console.log("\n=== Static Tier Thresholds (v2) ===\n");
+		console.log(formatThresholdsSummary(thresholds));
 		console.log(`\nTotal models: ${scatter.length}, Pareto frontier: ${pareto.length}`);
-		console.log('\nTo override, set "calibration.method": "manual" in config/thresholds.json.');
+
+		// Show shortlist summary
+		const shortlist = buildShortlist(scatter, pareto);
+		console.log(`\nShortlisted: ${shortlist.shortlisted.size} models`);
+		for (const [slug, reason] of shortlist.shortlisted) {
+			console.log(`  ${slug}: ${reason}`);
+		}
+
 		return;
 	}
 
-	// --- Resolve thresholds (auto or manual) ---
-	const thresholds = await resolveThresholds(scatter, mode);
+	// --- Resolve thresholds ---
+	const thresholds = await resolveThresholds(mode);
+
+	// --- Build shortlist ---
+	const shortlist = buildShortlist(scatter, pareto);
+	console.log(`[tracker] Shortlisted ${shortlist.shortlisted.size} models from ${scatter.length}`);
 
 	// --- Build or diff the registry ---
 	const currentRegistry = await loadRegistry();
@@ -91,11 +118,12 @@ async function main(): Promise<void> {
 		? (() => {
 				console.log("[tracker] Comparing against existing registry...");
 				const changes = compareModels(currentRegistry, scatter, pareto);
-				return { registry: applyChanges(currentRegistry, scatter, pareto, changes, thresholds), changes };
+				const updated = applyChanges(currentRegistry, scatter, pareto, changes, thresholds);
+				return { registry: annotateShortlist(updated, shortlist), changes };
 			})()
 		: (() => {
 				console.log("[tracker] No existing models — building registry from scratch");
-				const registry = buildRegistry(scatter, pareto, thresholds);
+				const registry = buildRegistry(scatter, pareto, thresholds, shortlist);
 				const changes = Object.keys(registry.models).map((slug) => ({
 					kind: "new_model" as const,
 					model: slug,
@@ -104,21 +132,28 @@ async function main(): Promise<void> {
 				return { registry, changes };
 			})();
 
+	// --- Select orchestrator ---
+	const orchestrator = selectOrchestrator(scatter);
+	console.log(`[tracker] Orchestrator: ${orchestrator.model} (fallback: ${orchestrator.fallback})`);
+
 	// --- Generate profiles + routing config ---
-	const profiles = generateProfiles(scatter, pareto, thresholds);
+	const profiles = generateProfiles(scatter, pareto, thresholds, shortlist);
 	const autoProfile = profiles.find((p) => p.name === "auto");
 	if (!autoProfile) throw new Error("auto profile not generated");
-	const routing = generateRoutingConfig(autoProfile);
+	const routing = generateRoutingConfig(autoProfile, orchestrator);
 
 	// --- Report ---
 	const report = generateReport(today, changes, pareto, profiles);
-	const modelsSummary = generateModelsSummary(today, scatter, pareto, thresholds);
+	const modelsSummary = generateModelsSummary(today, scatter, pareto, thresholds, shortlist);
 
 	console.log(`\n[tracker] ${changes.length} changes detected`);
 
 	if (mode === "dry-run") {
 		console.log("\n=== Dry Run Report ===\n");
 		console.log(report);
+		console.log("\n=== Orchestrator ===\n");
+		console.log(`  Primary: ${orchestrator.model}`);
+		console.log(`  Fallback: ${orchestrator.fallback}`);
 		console.log("\n=== Routing Config ===\n");
 		for (const [tier, r] of Object.entries(routing.tiers)) {
 			const chain = r.primary ? [r.primary, ...r.fallback].join(" -> ") : "(empty)";
@@ -139,6 +174,7 @@ async function main(): Promise<void> {
 
 	console.log("[tracker] Done.");
 	console.log(`  config/models.json — ${Object.keys(registry.models).length} models`);
+	console.log(`  (${shortlist.shortlisted.size} shortlisted, ${shortlist.rejected.size} not selected)`);
 	console.log("  config/routing.json — active routing table");
 	console.log("  config/MODELS.md — models by tier");
 	console.log(`  config/profiles/ — ${profiles.length} profiles`);
