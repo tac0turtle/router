@@ -1,0 +1,52 @@
+{
+  "name": "premium",
+  "description": "Best quality per tier. No cost ceiling.",
+  "strategy": "maximize_intelligence",
+  "tiers": {
+    "simple": [
+      "deepseek-v3-2-reasoning",
+      "mimo-v2-0206",
+      "glm-5-non-reasoning",
+      "mimo-v2-flash-reasoning",
+      "grok-4-1-fast-reasoning",
+      "grok-4-fast-reasoning",
+      "deepseek-v3-2-speciale"
+    ],
+    "medium": [
+      "minimax-m2-5",
+      "glm-4-7",
+      "deepseek-v3-2-reasoning",
+      "mimo-v2-0206",
+      "gpt-5-mini",
+      "glm-5-non-reasoning",
+      "minimax-m2-1"
+    ],
+    "complex": [
+      "glm-5",
+      "gpt-5-1",
+      "kimi-k2-5",
+      "gemini-3-flash-reasoning",
+      "gpt-5",
+      "gpt-5-codex",
+      "gpt-5-1-codex"
+    ],
+    "reasoning": [
+      "gpt-5-1",
+      "gemini-3-flash-reasoning",
+      "gpt-5",
+      "gpt-5-codex",
+      "gpt-5-1-codex",
+      "glm-4-7",
+      "gpt-5-medium"
+    ],
+    "premium": [
+      "claude-opus-4-6-adaptive",
+      "gpt-5-2",
+      "claude-opus-4-5-thinking",
+      "glm-5",
+      "gpt-5-2-codex",
+      "gemini-3-pro",
+      "gpt-5-1"
+    ]
+  }
+}

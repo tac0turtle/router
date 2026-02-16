@@ -1,0 +1,5752 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-02-16T10:23:08.326Z",
+  "source": "artificialanalysis.ai",
+  "baseline": {
+    "inputPer1M": 5,
+    "outputPer1M": 25,
+    "model": "claude-opus-4.5"
+  },
+  "models": {
+    "devstral-2": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 22,
+        "codingIndex": 23.7,
+        "mathIndex": 36.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 73.777,
+        "ttftSeconds": 0.399
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "devstral-small-2": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 19.3,
+        "codingIndex": 20.7,
+        "mathIndex": 34.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 197.922,
+        "ttftSeconds": 0.349
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1-qwen3-8b": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 16.4,
+        "codingIndex": 7.8,
+        "mathIndex": 63.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "falcon-h1r-7b": {
+      "provider": "TII UAE",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 15.8,
+        "codingIndex": 9.8,
+        "mathIndex": 80,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "solar-open-100b-reasoning": {
+      "provider": "Upstage",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 21.6,
+        "codingIndex": 10.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "llama-3-3-nemotron-super-49b-reasoning": {
+      "provider": "NVIDIA",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 18.5,
+        "codingIndex": 9.4,
+        "mathIndex": 54.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "step3-vl-10b": {
+      "provider": "StepFun",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 15.4,
+        "codingIndex": 13.9,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "k-exaone": {
+      "provider": "LG AI Research",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 32.1,
+        "codingIndex": 27,
+        "mathIndex": 90.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 129.393,
+        "ttftSeconds": 0.304
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "k-exaone-non-reasoning": {
+      "provider": "LG AI Research",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 23,
+        "codingIndex": 13.5,
+        "mathIndex": 44,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 86.718,
+        "ttftSeconds": 0.314
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "ernie-5-0-thinking-preview": {
+      "provider": "Baidu",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 29.1,
+        "codingIndex": 29.2,
+        "mathIndex": 85,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "motif-2-12-7b": {
+      "provider": "Motif Technologies",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 19.1,
+        "codingIndex": 11.9,
+        "mathIndex": 80.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "k2-v2": {
+      "provider": "MBZUAI Institute of Foundation Models",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 20.7,
+        "codingIndex": 16.1,
+        "mathIndex": 78.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "k2-think-v2": {
+      "provider": "MBZUAI Institute of Foundation Models",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 24.5,
+        "codingIndex": 15.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "k2-v2-medium": {
+      "provider": "MBZUAI Institute of Foundation Models",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 18.7,
+        "codingIndex": 14,
+        "mathIndex": 64.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mi-dm-k-2-5-pro-dec28": {
+      "provider": "Korea Telecom",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 23,
+        "codingIndex": 12.6,
+        "mathIndex": 76.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "hyperclova-x-seed-think-32b": {
+      "provider": "Naver",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 23.7,
+        "codingIndex": 17.5,
+        "mathIndex": 59,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-5-non-reasoning": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 40.5,
+        "codingIndex": 39,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "apriel-v1-6-15b-thinker": {
+      "provider": "ServiceNow",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 27.5,
+        "codingIndex": 22,
+        "mathIndex": 88,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 143.751,
+        "ttftSeconds": 0.221
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-4b-2507-instruct-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 18.6,
+        "codingIndex": 9.5,
+        "mathIndex": 82.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "ring-1t": {
+      "provider": "InclusionAI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 22.5,
+        "codingIndex": 16.8,
+        "mathIndex": 89.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "ling-1t": {
+      "provider": "InclusionAI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 19,
+        "codingIndex": 18.8,
+        "mathIndex": 71.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "doubao-seed-code": {
+      "provider": "ByteDance Seed",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 33.5,
+        "codingIndex": 31.3,
+        "mathIndex": 79.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o1-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 20.4,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4-5": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 20,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-0-pro-experimental-02-05": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 18.1,
+        "codingIndex": 25.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-0-flash-experimental": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 16.8,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-1-5-pro": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 23.6,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-0-flash-thinking-exp-0121": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 19.6,
+        "codingIndex": 24.1,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-04-2025": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 17.8,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-reasoning-04-2025": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 24.3,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-pro-03-25": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 30.3,
+        "codingIndex": 46.7,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1-distill-qwen-14b": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 15.8,
+        "codingIndex": null,
+        "mathIndex": 55.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "sonar-reasoning-pro": {
+      "provider": "Perplexity",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 24.6,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "sonar-reasoning": {
+      "provider": "Perplexity",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 17.9,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-3-reasoning": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 21.6,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "solar-pro-2-preview-reasoning": {
+      "provider": "Upstage",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 18.8,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "solar-pro-2-preview": {
+      "provider": "Upstage",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "minimax-m1-40k": {
+      "provider": "MiniMax",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 20.9,
+        "codingIndex": 14.1,
+        "mathIndex": 13.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "apriel-v1-5-15b-thinker": {
+      "provider": "ServiceNow",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 28.3,
+        "codingIndex": 18.7,
+        "mathIndex": 87.5,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 147.195,
+        "ttftSeconds": 0.201
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen2-5-72b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0,
+        "outputPer1M": 0
+      },
+      "blendedCostPer1M": 0,
+      "intelligence": {
+        "index": 15.6,
+        "codingIndex": 11.9,
+        "mathIndex": 14,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 45.597,
+        "ttftSeconds": 1.118
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-oss-20b": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.07,
+        "outputPer1M": 0.2
+      },
+      "blendedCostPer1M": 0.10250000000000001,
+      "intelligence": {
+        "index": 24.5,
+        "codingIndex": 18.5,
+        "mathIndex": 89.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 293.429,
+        "ttftSeconds": 0.518
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-oss-20b-low": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.07,
+        "outputPer1M": 0.2
+      },
+      "blendedCostPer1M": 0.10250000000000001,
+      "intelligence": {
+        "index": 20.8,
+        "codingIndex": 14.4,
+        "mathIndex": 62.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 308.788,
+        "ttftSeconds": 0.425
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nvidia-nemotron-3-nano-30b-a3b-reasoning": {
+      "provider": "NVIDIA",
+      "pricing": {
+        "inputPer1M": 0.06,
+        "outputPer1M": 0.24
+      },
+      "blendedCostPer1M": 0.105,
+      "intelligence": {
+        "index": 24.3,
+        "codingIndex": 19,
+        "mathIndex": 91,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 197.946,
+        "ttftSeconds": 0.54
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "QwQ-32B-Preview": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.12,
+        "outputPer1M": 0.18
+      },
+      "blendedCostPer1M": 0.135,
+      "intelligence": {
+        "index": 15.2,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 56.103,
+        "ttftSeconds": 0.5
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-nano": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.05,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.1375,
+      "intelligence": {
+        "index": 26.7,
+        "codingIndex": 20.3,
+        "mathIndex": 83.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 145.534,
+        "ttftSeconds": 110.102
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-nano-medium": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.05,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.1375,
+      "intelligence": {
+        "index": 25.7,
+        "codingIndex": 22.9,
+        "mathIndex": 78.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 131.284,
+        "ttftSeconds": 51.868
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mistral-small-3-2": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 15,
+        "codingIndex": 13.3,
+        "mathIndex": 27,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 116.852,
+        "ttftSeconds": 0.292
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mimo-v2-flash-reasoning": {
+      "provider": "Xiaomi",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 39.2,
+        "codingIndex": 31.8,
+        "mathIndex": 96.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 175.141,
+        "ttftSeconds": 1.27
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mimo-v2-flash": {
+      "provider": "Xiaomi",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 30.6,
+        "codingIndex": 25.8,
+        "mathIndex": 67.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 151.368,
+        "ttftSeconds": 1.135
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mimo-v2-0206": {
+      "provider": "Xiaomi",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 41.4,
+        "codingIndex": 33.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 168.927,
+        "ttftSeconds": 1.392
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "devstral-small-2505": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 18,
+        "codingIndex": 12.2,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "devstral-small": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.3
+      },
+      "blendedCostPer1M": 0.15000000000000002,
+      "intelligence": {
+        "index": 15.2,
+        "codingIndex": 12.1,
+        "mathIndex": 29.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 234.693,
+        "ttftSeconds": 0.343
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-7-flash-non-reasoning": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.07,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.15250000000000002,
+      "intelligence": {
+        "index": 21.5,
+        "codingIndex": 11,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-7-flash": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.07,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.15250000000000002,
+      "intelligence": {
+        "index": 30.1,
+        "codingIndex": 25.9,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 51.502,
+        "ttftSeconds": 0.715
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-lite-preview-09-2025-reasoning": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.17500000000000002,
+      "intelligence": {
+        "index": 21.6,
+        "codingIndex": 18.1,
+        "mathIndex": 68.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 450.42,
+        "ttftSeconds": 8.207
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1,
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-lite-preview-09-2025": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.17500000000000002,
+      "intelligence": {
+        "index": 19.4,
+        "codingIndex": 14.5,
+        "mathIndex": 46.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 335.339,
+        "ttftSeconds": 0.46
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "llama-nemotron-super-49b-v1-5-reasoning": {
+      "provider": "NVIDIA",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.17500000000000002,
+      "intelligence": {
+        "index": 18.6,
+        "codingIndex": 15.2,
+        "mathIndex": 76.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 75.626,
+        "ttftSeconds": 0.234
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-lite-reasoning": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.17500000000000002,
+      "intelligence": {
+        "index": 17.4,
+        "codingIndex": 9.5,
+        "mathIndex": 53.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 431.733,
+        "ttftSeconds": 11.817
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        1
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "hermes-4-llama-3-1-70b-reasoning": {
+      "provider": "Nous Research",
+      "pricing": {
+        "inputPer1M": 0.13,
+        "outputPer1M": 0.4
+      },
+      "blendedCostPer1M": 0.1975,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 14.4,
+        "mathIndex": 68.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 84.041,
+        "ttftSeconds": 0.624
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "ministral-3-14b": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.2
+      },
+      "blendedCostPer1M": 0.2,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 10.9,
+        "mathIndex": 30,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 141.479,
+        "ttftSeconds": 0.29
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "ling-flash-2-0": {
+      "provider": "InclusionAI",
+      "pricing": {
+        "inputPer1M": 0.14,
+        "outputPer1M": 0.57
+      },
+      "blendedCostPer1M": 0.2475,
+      "intelligence": {
+        "index": 15.5,
+        "codingIndex": 16.7,
+        "mathIndex": 65.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 58.839,
+        "ttftSeconds": 1.44
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-oss-120b-low": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.15,
+        "outputPer1M": 0.595
+      },
+      "blendedCostPer1M": 0.26125,
+      "intelligence": {
+        "index": 23.9,
+        "codingIndex": 15.5,
+        "mathIndex": 66.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 322.41,
+        "ttftSeconds": 0.41
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-oss-120b": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.15,
+        "outputPer1M": 0.6
+      },
+      "blendedCostPer1M": 0.26249999999999996,
+      "intelligence": {
+        "index": 33.3,
+        "codingIndex": 28.6,
+        "mathIndex": 93.4,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 319.541,
+        "ttftSeconds": 0.452
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-0-flash": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.15,
+        "outputPer1M": 0.6
+      },
+      "blendedCostPer1M": 0.26249999999999996,
+      "intelligence": {
+        "index": 18.5,
+        "codingIndex": 13.6,
+        "mathIndex": 21.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1-distill-qwen-32b": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.27,
+        "outputPer1M": 0.27
+      },
+      "blendedCostPer1M": 0.27,
+      "intelligence": {
+        "index": 17.2,
+        "codingIndex": null,
+        "mathIndex": 63,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 57.549,
+        "ttftSeconds": 0.491
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-4-1-fast": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.275,
+      "intelligence": {
+        "index": 23.5,
+        "codingIndex": 19.5,
+        "mathIndex": 34.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 170.778,
+        "ttftSeconds": 0.656
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-4-1-fast-reasoning": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.275,
+      "intelligence": {
+        "index": 38.5,
+        "codingIndex": 30.9,
+        "mathIndex": 89.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 178.561,
+        "ttftSeconds": 5.24
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-4-fast": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.275,
+      "intelligence": {
+        "index": 22.6,
+        "codingIndex": 19,
+        "mathIndex": 41.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 158.157,
+        "ttftSeconds": 0.651
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-4-fast-reasoning": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.275,
+      "intelligence": {
+        "index": 34.9,
+        "codingIndex": 27.4,
+        "mathIndex": 89.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 154.792,
+        "ttftSeconds": 4.55
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "seed-oss-36b-instruct": {
+      "provider": "ByteDance Seed",
+      "pricing": {
+        "inputPer1M": 0.21,
+        "outputPer1M": 0.57
+      },
+      "blendedCostPer1M": 0.3,
+      "intelligence": {
+        "index": 25,
+        "codingIndex": 16.7,
+        "mathIndex": 84.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 32.035,
+        "ttftSeconds": 1.568
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-2": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42
+      },
+      "blendedCostPer1M": 0.315,
+      "intelligence": {
+        "index": 32.1,
+        "codingIndex": 34.6,
+        "mathIndex": 59,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 47.567,
+        "ttftSeconds": 1.26
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-2-reasoning": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42
+      },
+      "blendedCostPer1M": 0.315,
+      "intelligence": {
+        "index": 41.6,
+        "codingIndex": 36.7,
+        "mathIndex": 92,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 46.945,
+        "ttftSeconds": 1.343
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "deepseek-v3-2-0925": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42
+      },
+      "blendedCostPer1M": 0.315,
+      "intelligence": {
+        "index": 28.3,
+        "codingIndex": 30,
+        "mathIndex": 57.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 47.504,
+        "ttftSeconds": 1.112
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-2-reasoning-0925": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42
+      },
+      "blendedCostPer1M": 0.315,
+      "intelligence": {
+        "index": 32.9,
+        "codingIndex": 33.3,
+        "mathIndex": 87.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 48.321,
+        "ttftSeconds": 1.252
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-3-mini-reasoning": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.35,
+      "intelligence": {
+        "index": 32,
+        "codingIndex": 25.2,
+        "mathIndex": 84.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 194.422,
+        "ttftSeconds": 0.717
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-30b-a3b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.8
+      },
+      "blendedCostPer1M": 0.35000000000000003,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 14.3,
+        "mathIndex": 72.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 105.214,
+        "ttftSeconds": 1.036
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-30b-a3b-2507": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 0.8
+      },
+      "blendedCostPer1M": 0.35000000000000003,
+      "intelligence": {
+        "index": 15,
+        "codingIndex": 14.2,
+        "mathIndex": 66.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 61.964,
+        "ttftSeconds": 1.053
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-2-speciale": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 0.5
+      },
+      "blendedCostPer1M": 0.42500000000000004,
+      "intelligence": {
+        "index": 34.1,
+        "codingIndex": 37.9,
+        "mathIndex": 96.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "intellect-3": {
+      "provider": "Prime Intellect",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 1.1
+      },
+      "blendedCostPer1M": 0.42500000000000004,
+      "intelligence": {
+        "index": 22.1,
+        "codingIndex": 19.1,
+        "mathIndex": 88,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 86.555,
+        "ttftSeconds": 0.617
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-5-air": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 1.1
+      },
+      "blendedCostPer1M": 0.42500000000000004,
+      "intelligence": {
+        "index": 23.2,
+        "codingIndex": 23.8,
+        "mathIndex": 80.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 108.164,
+        "ttftSeconds": 0.674
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-omni-30b-a3b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.25,
+        "outputPer1M": 0.97
+      },
+      "blendedCostPer1M": 0.43,
+      "intelligence": {
+        "index": 15.6,
+        "codingIndex": 12.7,
+        "mathIndex": 74,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 96.554,
+        "ttftSeconds": 1.052
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "llama-4-maverick": {
+      "provider": "Meta",
+      "pricing": {
+        "inputPer1M": 0.31,
+        "outputPer1M": 0.85
+      },
+      "blendedCostPer1M": 0.44499999999999995,
+      "intelligence": {
+        "index": 18.3,
+        "codingIndex": 15.6,
+        "mathIndex": 19.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 127.252,
+        "ttftSeconds": 0.444
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-6v-reasoning": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 0.9
+      },
+      "blendedCostPer1M": 0.44999999999999996,
+      "intelligence": {
+        "index": 23.5,
+        "codingIndex": 19.7,
+        "mathIndex": 85.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 77.035,
+        "ttftSeconds": 0.701
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-6v": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 0.9
+      },
+      "blendedCostPer1M": 0.44999999999999996,
+      "intelligence": {
+        "index": 17.1,
+        "codingIndex": 11.1,
+        "mathIndex": 26.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 36.553,
+        "ttftSeconds": 0.933
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-coder-next": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 1.2
+      },
+      "blendedCostPer1M": 0.45,
+      "intelligence": {
+        "index": 28.1,
+        "codingIndex": 22.9,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 124.507,
+        "ttftSeconds": 0.821
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwq-32b": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.43,
+        "outputPer1M": 0.6
+      },
+      "blendedCostPer1M": 0.47250000000000003,
+      "intelligence": {
+        "index": 19.7,
+        "codingIndex": null,
+        "mathIndex": 29,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 29.269,
+        "ttftSeconds": 0.515
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 0.89
+      },
+      "blendedCostPer1M": 0.5225000000000001,
+      "intelligence": {
+        "index": 16.4,
+        "codingIndex": 16.4,
+        "mathIndex": 26,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "minimax-m2-1": {
+      "provider": "MiniMax",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 1.2
+      },
+      "blendedCostPer1M": 0.5249999999999999,
+      "intelligence": {
+        "index": 39.5,
+        "codingIndex": 32.8,
+        "mathIndex": 82.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 63.688,
+        "ttftSeconds": 1.404
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "minimax-m2-5": {
+      "provider": "MiniMax",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 1.2
+      },
+      "blendedCostPer1M": 0.5249999999999999,
+      "intelligence": {
+        "index": 42,
+        "codingIndex": 37.4,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 57.341,
+        "ttftSeconds": 2.165
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "kat-coder-pro-v1": {
+      "provider": "KwaiKAT",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 1.2
+      },
+      "blendedCostPer1M": 0.5249999999999999,
+      "intelligence": {
+        "index": 36.1,
+        "codingIndex": 18.3,
+        "mathIndex": 94.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 59.006,
+        "ttftSeconds": 1.871
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "minimax-m2": {
+      "provider": "MiniMax",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 1.2
+      },
+      "blendedCostPer1M": 0.5249999999999999,
+      "intelligence": {
+        "index": 36,
+        "codingIndex": 29.2,
+        "mathIndex": 78.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 49.692,
+        "ttftSeconds": 2.447
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-code-fast-1": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 1.5
+      },
+      "blendedCostPer1M": 0.525,
+      "intelligence": {
+        "index": 28.7,
+        "codingIndex": 23.7,
+        "mathIndex": 43.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 353.531,
+        "ttftSeconds": 7.197
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-8b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.18,
+        "outputPer1M": 2.1
+      },
+      "blendedCostPer1M": 0.66,
+      "intelligence": {
+        "index": 16.6,
+        "codingIndex": 9.8,
+        "mathIndex": 30.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 122.282,
+        "ttftSeconds": 1.102
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-1-codex-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.25,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.6875,
+      "intelligence": {
+        "index": 38.5,
+        "codingIndex": 36.4,
+        "mathIndex": 91.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 151.744,
+        "ttftSeconds": 12.963
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.25,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.6875,
+      "intelligence": {
+        "index": 41,
+        "codingIndex": 35.3,
+        "mathIndex": 90.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 129.298,
+        "ttftSeconds": 60.985
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-mini-minimal": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.25,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.6875,
+      "intelligence": {
+        "index": 20.7,
+        "codingIndex": 21.9,
+        "mathIndex": 46.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 113.601,
+        "ttftSeconds": 0.603
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-mini-medium": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.25,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.6875,
+      "intelligence": {
+        "index": 38.8,
+        "codingIndex": 32.9,
+        "mathIndex": 85,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 123.004,
+        "ttftSeconds": 18.742
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "exaone-4-0-32b-reasoning": {
+      "provider": "LG AI Research",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 1
+      },
+      "blendedCostPer1M": 0.7,
+      "intelligence": {
+        "index": 16.6,
+        "codingIndex": 14,
+        "mathIndex": 80,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 97.754,
+        "ttftSeconds": 0.312
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4-1-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 1.6
+      },
+      "blendedCostPer1M": 0.7000000000000001,
+      "intelligence": {
+        "index": 22.4,
+        "codingIndex": 18.5,
+        "mathIndex": 46.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 85.805,
+        "ttftSeconds": 0.489
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-1-terminus": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 1.68
+      },
+      "blendedCostPer1M": 0.72,
+      "intelligence": {
+        "index": 28.4,
+        "codingIndex": 31.9,
+        "mathIndex": 53.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "magistral-small-2509": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 1.5
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 18.1,
+        "codingIndex": 14.8,
+        "mathIndex": 80.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 162.537,
+        "ttftSeconds": 0.342
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mistral-large-3": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 1.5
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 22.7,
+        "codingIndex": 22.7,
+        "mathIndex": 38,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 55.306,
+        "ttftSeconds": 0.506
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-30b-a3b-2507-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 2.4
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 22.4,
+        "codingIndex": 14.7,
+        "mathIndex": 56.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 145.79,
+        "ttftSeconds": 1.155
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-30b-a3b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 2.4
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 19.6,
+        "codingIndex": 13.1,
+        "mathIndex": 82.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 117.369,
+        "ttftSeconds": 1.036
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "magistral-small": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 1.5
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 16.8,
+        "codingIndex": 11.1,
+        "mathIndex": 41.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-30b-a3b-instruct-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.2,
+        "outputPer1M": 2.4
+      },
+      "blendedCostPer1M": 0.75,
+      "intelligence": {
+        "index": 15.3,
+        "codingIndex": 11,
+        "mathIndex": 72.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 76.775,
+        "ttftSeconds": 1.126
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1-distill-llama-70b": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 1.05
+      },
+      "blendedCostPer1M": 0.7874999999999999,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 11.4,
+        "mathIndex": 53.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 56.273,
+        "ttftSeconds": 0.873
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mistral-medium-3-1": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.8,
+      "intelligence": {
+        "index": 21.1,
+        "codingIndex": 18.3,
+        "mathIndex": 38.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 99.392,
+        "ttftSeconds": 0.366
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "devstral-medium": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.8,
+      "intelligence": {
+        "index": 18.6,
+        "codingIndex": 15.9,
+        "mathIndex": 4.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 112.797,
+        "ttftSeconds": 0.44
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mistral-medium-3": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.8,
+      "intelligence": {
+        "index": 18.7,
+        "codingIndex": 13.6,
+        "mathIndex": 30.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 90.465,
+        "ttftSeconds": 0.364
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-1-terminus-reasoning": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.4,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.8,
+      "intelligence": {
+        "index": 33.8,
+        "codingIndex": 33.7,
+        "mathIndex": 89.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        2,
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-1": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.56,
+        "outputPer1M": 1.68
+      },
+      "blendedCostPer1M": 0.8400000000000001,
+      "intelligence": {
+        "index": 28,
+        "codingIndex": 28.4,
+        "mathIndex": 49.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-lite-reasoning-medium": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 29.6,
+        "codingIndex": 23.9,
+        "mathIndex": 88.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 234.809,
+        "ttftSeconds": 16.06
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-lite": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 17.9,
+        "codingIndex": 12.5,
+        "mathIndex": 33.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 193.704,
+        "ttftSeconds": 0.527
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-omni-reasoning-low": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 23.2,
+        "codingIndex": 13.9,
+        "mathIndex": 56,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-lite-reasoning-low": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 24.2,
+        "codingIndex": 13.6,
+        "mathIndex": 46.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 229.02,
+        "ttftSeconds": 7.049
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-omni-reasoning-medium": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 27.9,
+        "codingIndex": 15.1,
+        "mathIndex": 89.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-omni": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 16.6,
+        "codingIndex": 13.8,
+        "mathIndex": 37,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 205.744,
+        "ttftSeconds": 0.654
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-reasoning": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 26.8,
+        "codingIndex": 22.2,
+        "mathIndex": 73.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 300.155,
+        "ttftSeconds": 13.937
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-preview-09-2025": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 25.5,
+        "codingIndex": 22.1,
+        "mathIndex": 56.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 267.579,
+        "ttftSeconds": 0.375
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash-preview-09-2025-reasoning": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 31.1,
+        "codingIndex": 24.6,
+        "mathIndex": 78.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 310.522,
+        "ttftSeconds": 9.148
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-flash": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 0.85,
+      "intelligence": {
+        "index": 20.5,
+        "codingIndex": 17.8,
+        "mathIndex": 60.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 257.52,
+        "ttftSeconds": 0.39
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-1-reasoning": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 0.59,
+        "outputPer1M": 1.69
+      },
+      "blendedCostPer1M": 0.865,
+      "intelligence": {
+        "index": 27.6,
+        "codingIndex": 29.7,
+        "mathIndex": 89.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-next-80b-a3b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 2
+      },
+      "blendedCostPer1M": 0.875,
+      "intelligence": {
+        "index": 20.1,
+        "codingIndex": 15.3,
+        "mathIndex": 66.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 164.966,
+        "ttftSeconds": 1.151
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "llama-3-1-nemotron-ultra-253b-v1-reasoning": {
+      "provider": "NVIDIA",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 1.8
+      },
+      "blendedCostPer1M": 0.8999999999999999,
+      "intelligence": {
+        "index": 15,
+        "codingIndex": 13.1,
+        "mathIndex": 63.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 36.917,
+        "ttftSeconds": 0.704
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-coder-30b-a3b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.45,
+        "outputPer1M": 2.25
+      },
+      "blendedCostPer1M": 0.9,
+      "intelligence": {
+        "index": 20,
+        "codingIndex": 19.4,
+        "mathIndex": 29,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 22.588,
+        "ttftSeconds": 1.626
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-7": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.55,
+        "outputPer1M": 2.15
+      },
+      "blendedCostPer1M": 0.95,
+      "intelligence": {
+        "index": 42,
+        "codingIndex": 36.3,
+        "mathIndex": 95,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 135.226,
+        "ttftSeconds": 0.707
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "minimax-m1-80k": {
+      "provider": "MiniMax",
+      "pricing": {
+        "inputPer1M": 0.55,
+        "outputPer1M": 2.2
+      },
+      "blendedCostPer1M": 0.9625000000000001,
+      "intelligence": {
+        "index": 24.3,
+        "codingIndex": 14.5,
+        "mathIndex": 61,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-6-reasoning": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.55,
+        "outputPer1M": 2.2
+      },
+      "blendedCostPer1M": 0.9625000000000001,
+      "intelligence": {
+        "index": 32.5,
+        "codingIndex": 29.5,
+        "mathIndex": 86,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 105.99,
+        "ttftSeconds": 0.609
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-7-non-reasoning": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 2.2
+      },
+      "blendedCostPer1M": 1,
+      "intelligence": {
+        "index": 34.1,
+        "codingIndex": 32,
+        "mathIndex": 48,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 137.02,
+        "ttftSeconds": 0.545
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "sonar": {
+      "provider": "Perplexity",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 1
+      },
+      "blendedCostPer1M": 1,
+      "intelligence": {
+        "index": 15.5,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 148.302,
+        "ttftSeconds": 1.314
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4-6": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 2.2
+      },
+      "blendedCostPer1M": 1,
+      "intelligence": {
+        "index": 30.1,
+        "codingIndex": 30.2,
+        "mathIndex": 44.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 83.901,
+        "ttftSeconds": 0.677
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-4.5": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 2.2
+      },
+      "blendedCostPer1M": 1,
+      "intelligence": {
+        "index": 26.2,
+        "codingIndex": 26.3,
+        "mathIndex": 73.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 44.117,
+        "ttftSeconds": 0.76
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "kimi-k2": {
+      "provider": "Kimi",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 1.075,
+      "intelligence": {
+        "index": 26.2,
+        "codingIndex": 22.1,
+        "mathIndex": 57,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 45.576,
+        "ttftSeconds": 0.615
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "kimi-k2-thinking": {
+      "provider": "Kimi",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 1.075,
+      "intelligence": {
+        "index": 40.7,
+        "codingIndex": 34.8,
+        "mathIndex": 94.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 83.561,
+        "ttftSeconds": 0.657
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-3-flash-reasoning": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.125,
+      "intelligence": {
+        "index": 46.4,
+        "codingIndex": 42.6,
+        "mathIndex": 97,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 208.663,
+        "ttftSeconds": 12.156
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "gemini-3-flash": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.125,
+      "intelligence": {
+        "index": 35.1,
+        "codingIndex": 37.8,
+        "mathIndex": 55.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 172.25,
+        "ttftSeconds": 1.116
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "kimi-k2-5": {
+      "provider": "Kimi",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.2,
+      "intelligence": {
+        "index": 46.7,
+        "codingIndex": 39.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 45.751,
+        "ttftSeconds": 1.204
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "kimi-k2-5-non-reasoning": {
+      "provider": "Kimi",
+      "pricing": {
+        "inputPer1M": 0.6,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.2,
+      "intelligence": {
+        "index": 37.2,
+        "codingIndex": 25.8,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 40.389,
+        "ttftSeconds": 1.325
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-235b-a22b-instruct-2507": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 2.8
+      },
+      "blendedCostPer1M": 1.2249999999999999,
+      "intelligence": {
+        "index": 24.7,
+        "codingIndex": 22.1,
+        "mathIndex": 71.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 51.731,
+        "ttftSeconds": 1.211
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-32b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 2.8
+      },
+      "blendedCostPer1M": 1.2249999999999999,
+      "intelligence": {
+        "index": 17.2,
+        "codingIndex": 15.6,
+        "mathIndex": 68.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 64.969,
+        "ttftSeconds": 1.098
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-235b-a22b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 2.8
+      },
+      "blendedCostPer1M": 1.2249999999999999,
+      "intelligence": {
+        "index": 20.6,
+        "codingIndex": 16.5,
+        "mathIndex": 70.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 44.445,
+        "ttftSeconds": 1.147
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-235b-a22b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 2.8
+      },
+      "blendedCostPer1M": 1.2249999999999999,
+      "intelligence": {
+        "index": 16.9,
+        "codingIndex": 14,
+        "mathIndex": 23.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 43.038,
+        "ttftSeconds": 1.159
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-v3-0324": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 1.195,
+        "outputPer1M": 1.35
+      },
+      "blendedCostPer1M": 1.2337500000000001,
+      "intelligence": {
+        "index": 21.8,
+        "codingIndex": 22,
+        "mathIndex": 41,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-14b-instruct-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.35,
+        "outputPer1M": 4.2
+      },
+      "blendedCostPer1M": 1.3125,
+      "intelligence": {
+        "index": 16.2,
+        "codingIndex": 13.1,
+        "mathIndex": 55.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 57.46,
+        "ttftSeconds": 1.047
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "kimi-k2-0905": {
+      "provider": "Kimi",
+      "pricing": {
+        "inputPer1M": 0.99,
+        "outputPer1M": 2.5
+      },
+      "blendedCostPer1M": 1.3675,
+      "intelligence": {
+        "index": 30.8,
+        "codingIndex": 25.9,
+        "mathIndex": 57.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 62.597,
+        "ttftSeconds": 0.488
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "hermes-4-llama-3-1-405b": {
+      "provider": "Nous Research",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.5,
+      "intelligence": {
+        "index": 17.6,
+        "codingIndex": 18.1,
+        "mathIndex": 15.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 32.175,
+        "ttftSeconds": 0.722
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "hermes-4-llama-3-1-405b-reasoning": {
+      "provider": "Nous Research",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 3
+      },
+      "blendedCostPer1M": 1.5,
+      "intelligence": {
+        "index": 18.6,
+        "codingIndex": 16,
+        "mathIndex": 69.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 35.608,
+        "ttftSeconds": 0.748
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "glm-5": {
+      "provider": "Z AI",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 3.2
+      },
+      "blendedCostPer1M": 1.55,
+      "intelligence": {
+        "index": 49.6,
+        "codingIndex": 44.2,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 76.486,
+        "ttftSeconds": 1.497
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "claude-3-5-haiku": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 0.8,
+        "outputPer1M": 4
+      },
+      "blendedCostPer1M": 1.6,
+      "intelligence": {
+        "index": 18.7,
+        "codingIndex": 10.7,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 48.97,
+        "ttftSeconds": 0.679
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-next-80b-a3b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.5,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 1.875,
+      "intelligence": {
+        "index": 26.5,
+        "codingIndex": 19.5,
+        "mathIndex": 84.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 170.118,
+        "ttftSeconds": 1.142
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o4-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.1,
+        "outputPer1M": 4.4
+      },
+      "blendedCostPer1M": 1.9250000000000003,
+      "intelligence": {
+        "index": 33,
+        "codingIndex": 25.6,
+        "mathIndex": 90.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 135.893,
+        "ttftSeconds": 58.319
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o3-mini-high": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.1,
+        "outputPer1M": 4.4
+      },
+      "blendedCostPer1M": 1.9250000000000003,
+      "intelligence": {
+        "index": 25.1,
+        "codingIndex": 17.3,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 144.138,
+        "ttftSeconds": 54.334
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o3-mini": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.1,
+        "outputPer1M": 4.4
+      },
+      "blendedCostPer1M": 1.9250000000000003,
+      "intelligence": {
+        "index": 25.9,
+        "codingIndex": 17.9,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 143.05,
+        "ttftSeconds": 16.532
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-5-haiku": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 5
+      },
+      "blendedCostPer1M": 2,
+      "intelligence": {
+        "index": 31,
+        "codingIndex": 29.6,
+        "mathIndex": 39,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 108.966,
+        "ttftSeconds": 0.443
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-5-haiku-reasoning": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 1,
+        "outputPer1M": 5
+      },
+      "blendedCostPer1M": 2,
+      "intelligence": {
+        "index": 37,
+        "codingIndex": 32.6,
+        "mathIndex": 83.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 108.892,
+        "ttftSeconds": 0.47
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1-0120": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 1.35,
+        "outputPer1M": 4
+      },
+      "blendedCostPer1M": 2.0125,
+      "intelligence": {
+        "index": 18.8,
+        "codingIndex": 15.9,
+        "mathIndex": 68,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "deepseek-r1": {
+      "provider": "DeepSeek",
+      "pricing": {
+        "inputPer1M": 1.35,
+        "outputPer1M": 4.2
+      },
+      "blendedCostPer1M": 2.0625,
+      "intelligence": {
+        "index": 27,
+        "codingIndex": 24,
+        "mathIndex": 76,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-max-thinking": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.2,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 2.4,
+      "intelligence": {
+        "index": 39.7,
+        "codingIndex": 30.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 35.702,
+        "ttftSeconds": 1.736
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-max": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.2,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 2.4,
+      "intelligence": {
+        "index": 31.3,
+        "codingIndex": 26.4,
+        "mathIndex": 80.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 28.42,
+        "ttftSeconds": 2.361
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-max-thinking-preview": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.2,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 2.4,
+      "intelligence": {
+        "index": 32.5,
+        "codingIndex": 24.5,
+        "mathIndex": 82.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 55.342,
+        "ttftSeconds": 1.836
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-max-preview": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.2,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 2.4,
+      "intelligence": {
+        "index": 25.9,
+        "codingIndex": 25.5,
+        "mathIndex": 75,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 44.78,
+        "ttftSeconds": 1.777
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-235b-a22b-instruct-2507-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 8.4
+      },
+      "blendedCostPer1M": 2.625,
+      "intelligence": {
+        "index": 29.5,
+        "codingIndex": 23.2,
+        "mathIndex": 91,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 48.408,
+        "ttftSeconds": 1.329
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-235b-a22b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 8.4
+      },
+      "blendedCostPer1M": 2.625,
+      "intelligence": {
+        "index": 27.5,
+        "codingIndex": 20.9,
+        "mathIndex": 88.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 47.219,
+        "ttftSeconds": 1.204
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-vl-32b-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 8.4
+      },
+      "blendedCostPer1M": 2.625,
+      "intelligence": {
+        "index": 24.5,
+        "codingIndex": 14.5,
+        "mathIndex": 84.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 83.509,
+        "ttftSeconds": 1.327
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-32b-instruct-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 8.4
+      },
+      "blendedCostPer1M": 2.625,
+      "intelligence": {
+        "index": 16.5,
+        "codingIndex": 13.8,
+        "mathIndex": 73,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 91.638,
+        "ttftSeconds": 1.085
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-235b-a22b-instruct-reasoning": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 0.7,
+        "outputPer1M": 8.4
+      },
+      "blendedCostPer1M": 2.625,
+      "intelligence": {
+        "index": 19.8,
+        "codingIndex": 17.4,
+        "mathIndex": 82,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 52.287,
+        "ttftSeconds": 1.179
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "magistral-medium-2509": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 5
+      },
+      "blendedCostPer1M": 2.75,
+      "intelligence": {
+        "index": 27,
+        "codingIndex": 21.7,
+        "mathIndex": 82,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 35.179,
+        "ttftSeconds": 0.52
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "magistral-medium": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 5
+      },
+      "blendedCostPer1M": 2.75,
+      "intelligence": {
+        "index": 18.7,
+        "codingIndex": 16,
+        "mathIndex": 40.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen-2-5-max": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.6,
+        "outputPer1M": 6.4
+      },
+      "blendedCostPer1M": 2.8000000000000003,
+      "intelligence": {
+        "index": 16.3,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 40.811,
+        "ttftSeconds": 1.145
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "qwen3-coder-480b-a35b-instruct": {
+      "provider": "Alibaba",
+      "pricing": {
+        "inputPer1M": 1.5,
+        "outputPer1M": 7.5
+      },
+      "blendedCostPer1M": 3,
+      "intelligence": {
+        "index": 24.6,
+        "codingIndex": 24.6,
+        "mathIndex": 39.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 55.927,
+        "ttftSeconds": 1.672
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "mistral-large-2": {
+      "provider": "Mistral",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 6
+      },
+      "blendedCostPer1M": 3,
+      "intelligence": {
+        "index": 15.1,
+        "codingIndex": 13.8,
+        "mathIndex": 14,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 44.33,
+        "ttftSeconds": 0.462
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-1-codex": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 42.2,
+        "codingIndex": 36.6,
+        "mathIndex": 95.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 180.19,
+        "ttftSeconds": 16.508
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-pro": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 34.5,
+        "codingIndex": 31.9,
+        "mathIndex": 87.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 152.319,
+        "ttftSeconds": 38.099
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-pro-reasoning-medium": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 35.6,
+        "codingIndex": 30.4,
+        "mathIndex": 89,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 129.645,
+        "ttftSeconds": 23.102
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-pro-reasoning-low": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 31.9,
+        "codingIndex": 24.5,
+        "mathIndex": 63.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 135.829,
+        "ttftSeconds": 11.978
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "nova-2-0-pro": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 22.9,
+        "codingIndex": 20.5,
+        "mathIndex": 30.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 159.96,
+        "ttftSeconds": 0.463
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-low": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 39,
+        "codingIndex": 30.7,
+        "mathIndex": 83,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 89.779,
+        "ttftSeconds": 28.23
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-1": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 47.6,
+        "codingIndex": 44.7,
+        "mathIndex": 94,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 117.228,
+        "ttftSeconds": 34.619
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-minimal": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 23.7,
+        "codingIndex": 25.1,
+        "mathIndex": 31.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 74.98,
+        "ttftSeconds": 0.948
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 44.6,
+        "codingIndex": 36,
+        "mathIndex": 94.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 85.664,
+        "ttftSeconds": 105.229
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-chatgpt": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 21.8,
+        "codingIndex": 21.2,
+        "mathIndex": 48.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 228.004,
+        "ttftSeconds": 0.615
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-1-non-reasoning": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 27.4,
+        "codingIndex": 27.3,
+        "mathIndex": 38,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 84.842,
+        "ttftSeconds": 0.683
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-medium": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 41.8,
+        "codingIndex": 39,
+        "mathIndex": 91.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 92.449,
+        "ttftSeconds": 58.249
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-codex": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 44.5,
+        "codingIndex": 38.9,
+        "mathIndex": 98.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 367.428,
+        "ttftSeconds": 10.939
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3,
+        4,
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-2-5-pro-05-06": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 3.4375,
+      "intelligence": {
+        "index": 29.5,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        3
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o3": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 8
+      },
+      "blendedCostPer1M": 3.5,
+      "intelligence": {
+        "index": 38.3,
+        "codingIndex": 38.4,
+        "mathIndex": 88.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 124.231,
+        "ttftSeconds": 18.282
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4-1": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 8
+      },
+      "blendedCostPer1M": 3.5,
+      "intelligence": {
+        "index": 25.6,
+        "codingIndex": 21.8,
+        "mathIndex": 34.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 103.87,
+        "ttftSeconds": 0.434
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4o-2024-08-06": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 2.5,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 4.375,
+      "intelligence": {
+        "index": 18.8,
+        "codingIndex": 16.6,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 98.418,
+        "ttftSeconds": 0.461
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4o": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 2.5,
+        "outputPer1M": 10
+      },
+      "blendedCostPer1M": 4.375,
+      "intelligence": {
+        "index": 17.3,
+        "codingIndex": 16.7,
+        "mathIndex": 6,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 176.233,
+        "ttftSeconds": 0.419
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-3-pro": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 12
+      },
+      "blendedCostPer1M": 4.5,
+      "intelligence": {
+        "index": 48.4,
+        "codingIndex": 46.5,
+        "mathIndex": 95.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 134.061,
+        "ttftSeconds": 30.046
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gemini-3-pro-low": {
+      "provider": "Google",
+      "pricing": {
+        "inputPer1M": 2,
+        "outputPer1M": 12
+      },
+      "blendedCostPer1M": 4.5,
+      "intelligence": {
+        "index": 41.1,
+        "codingIndex": 39.4,
+        "mathIndex": 86.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 132.19,
+        "ttftSeconds": 3.752
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-2-medium": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.75,
+        "outputPer1M": 14
+      },
+      "blendedCostPer1M": 4.8125,
+      "intelligence": {
+        "index": 46.6,
+        "codingIndex": 44.2,
+        "mathIndex": 96.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-2-codex": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.75,
+        "outputPer1M": 14
+      },
+      "blendedCostPer1M": 4.8125,
+      "intelligence": {
+        "index": 49,
+        "codingIndex": 43,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 90.882,
+        "ttftSeconds": 20.668
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-2-non-reasoning": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.75,
+        "outputPer1M": 14
+      },
+      "blendedCostPer1M": 4.8125,
+      "intelligence": {
+        "index": 33.5,
+        "codingIndex": 34.7,
+        "mathIndex": 51,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 80.013,
+        "ttftSeconds": 0.621
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-5-2": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 1.75,
+        "outputPer1M": 14
+      },
+      "blendedCostPer1M": 4.8125,
+      "intelligence": {
+        "index": 51.2,
+        "codingIndex": 48.7,
+        "mathIndex": 99,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 98.337,
+        "ttftSeconds": 43.292
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "nova-premier": {
+      "provider": "Amazon",
+      "pricing": {
+        "inputPer1M": 2.5,
+        "outputPer1M": 12.5
+      },
+      "blendedCostPer1M": 5,
+      "intelligence": {
+        "index": 18.9,
+        "codingIndex": 13.8,
+        "mathIndex": 17.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 80.185,
+        "ttftSeconds": 0.815
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-5-sonnet-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 42.9,
+        "codingIndex": 38.6,
+        "mathIndex": 88,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 81.395,
+        "ttftSeconds": 1.333
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-5-sonnet": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 37.1,
+        "codingIndex": 33.5,
+        "mathIndex": 37,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 70.987,
+        "ttftSeconds": 1.154
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-4": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 41.4,
+        "codingIndex": 40.5,
+        "mathIndex": 92.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 38.332,
+        "ttftSeconds": 15.552
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-35-sonnet": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 15.9,
+        "codingIndex": 30.2,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-sonnet": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 33,
+        "codingIndex": 30.6,
+        "mathIndex": 38,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 69.999,
+        "ttftSeconds": 1.174
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-3-7-sonnet-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 34.6,
+        "codingIndex": 27.6,
+        "mathIndex": 56.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-3-7-sonnet": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 30.8,
+        "codingIndex": 26.7,
+        "mathIndex": 21,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-sonnet-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 38.6,
+        "codingIndex": 34.1,
+        "mathIndex": 74.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 79.134,
+        "ttftSeconds": 1.156
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "sonar-pro": {
+      "provider": "Perplexity",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 15.2,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 136.767,
+        "ttftSeconds": 1.413
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "grok-3": {
+      "provider": "xAI",
+      "pricing": {
+        "inputPer1M": 3,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 6,
+      "intelligence": {
+        "index": 25,
+        "codingIndex": 19.8,
+        "mathIndex": 58,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 60.202,
+        "ttftSeconds": 0.686
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4o-2024-05-13": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 7.5,
+      "intelligence": {
+        "index": 16,
+        "codingIndex": 24.2,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 100.548,
+        "ttftSeconds": 0.597
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "gpt-4o-chatgpt-03-25": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 15
+      },
+      "blendedCostPer1M": 7.5,
+      "intelligence": {
+        "index": 18.6,
+        "codingIndex": null,
+        "mathIndex": 25.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 180.754,
+        "ttftSeconds": 0.446
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-opus-4-6-adaptive": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 25
+      },
+      "blendedCostPer1M": 10,
+      "intelligence": {
+        "index": 53,
+        "codingIndex": 48.1,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 65.444,
+        "ttftSeconds": 1.726
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": true,
+      "status": "active"
+    },
+    "claude-opus-4-5-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 25
+      },
+      "blendedCostPer1M": 10,
+      "intelligence": {
+        "index": 49.7,
+        "codingIndex": 47.8,
+        "mathIndex": 91.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 80.1,
+        "ttftSeconds": 1.483
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-opus-4-5": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 25
+      },
+      "blendedCostPer1M": 10,
+      "intelligence": {
+        "index": 43,
+        "codingIndex": 42.9,
+        "mathIndex": 62.7,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 73.096,
+        "ttftSeconds": 1.538
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-opus-4-6": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 5,
+        "outputPer1M": 25
+      },
+      "blendedCostPer1M": 10,
+      "intelligence": {
+        "index": 46.4,
+        "codingIndex": 47.6,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o1": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 15,
+        "outputPer1M": 60
+      },
+      "blendedCostPer1M": 26.25,
+      "intelligence": {
+        "index": 30.7,
+        "codingIndex": 20.5,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 176.771,
+        "ttftSeconds": 18.599
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o1-preview": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 16.5,
+        "outputPer1M": 66
+      },
+      "blendedCostPer1M": 28.875,
+      "intelligence": {
+        "index": 23.7,
+        "codingIndex": 34,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-1-opus": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 15,
+        "outputPer1M": 75
+      },
+      "blendedCostPer1M": 30,
+      "intelligence": {
+        "index": 23.6,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 40.706,
+        "ttftSeconds": 1.436
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-opus-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 15,
+        "outputPer1M": 75
+      },
+      "blendedCostPer1M": 30,
+      "intelligence": {
+        "index": 27.4,
+        "codingIndex": 34,
+        "mathIndex": 73.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 46.96,
+        "ttftSeconds": 1.25
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-1-opus-thinking": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 15,
+        "outputPer1M": 75
+      },
+      "blendedCostPer1M": 30,
+      "intelligence": {
+        "index": 31.9,
+        "codingIndex": 36.5,
+        "mathIndex": 80.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 49.434,
+        "ttftSeconds": 1.311
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "claude-4-opus": {
+      "provider": "Anthropic",
+      "pricing": {
+        "inputPer1M": 15,
+        "outputPer1M": 75
+      },
+      "blendedCostPer1M": 30,
+      "intelligence": {
+        "index": 22.2,
+        "codingIndex": null,
+        "mathIndex": 36.3,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 40.17,
+        "ttftSeconds": 1.3
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o3-pro": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 20,
+        "outputPer1M": 80
+      },
+      "blendedCostPer1M": 35,
+      "intelligence": {
+        "index": 40.7,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 31.76,
+        "ttftSeconds": 97.587
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [
+        5
+      ],
+      "onPareto": false,
+      "status": "active"
+    },
+    "o1-pro": {
+      "provider": "OpenAI",
+      "pricing": {
+        "inputPer1M": 150,
+        "outputPer1M": 600
+      },
+      "blendedCostPer1M": 262.5,
+      "intelligence": {
+        "index": 25.8,
+        "codingIndex": null,
+        "mathIndex": null,
+        "mmluPro": null,
+        "gpqa": null
+      },
+      "performance": {
+        "outputTokensPerSec": 0,
+        "ttftSeconds": 0
+      },
+      "contextWindow": null,
+      "maxOutput": null,
+      "tiers": [],
+      "onPareto": false,
+      "status": "active"
+    }
+  },
+  "excluded": {}
+}

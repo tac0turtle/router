@@ -1,0 +1,21 @@
+{
+	"name": "ai-router",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"tracker": "bun run src/tracker/index.ts",
+		"tracker:explore": "bun run src/tracker/index.ts --explore",
+		"tracker:dry-run": "bun run src/tracker/index.ts --dry-run",
+		"tracker:save": "bun run src/tracker/index.ts --save",
+		"test": "bun test",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.0",
+		"@types/bun": "^1.2.0",
+		"typescript": "^5.7.0"
+	}
+}

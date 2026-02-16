@@ -1,0 +1,37 @@
+{
+  "name": "free",
+  "description": "Emergency/demo mode. Free models only.",
+  "strategy": "free_only",
+  "tiers": {
+    "simple": [
+      "glm-5-non-reasoning",
+      "doubao-seed-code",
+      "k-exaone",
+      "gemini-2-5-pro-03-25"
+    ],
+    "medium": [
+      "glm-5-non-reasoning",
+      "doubao-seed-code",
+      "k-exaone",
+      "gemini-2-5-pro-03-25"
+    ],
+    "complex": [
+      "glm-5-non-reasoning",
+      "doubao-seed-code",
+      "k-exaone",
+      "gemini-2-5-pro-03-25"
+    ],
+    "reasoning": [
+      "glm-5-non-reasoning",
+      "doubao-seed-code",
+      "k-exaone",
+      "gemini-2-5-pro-03-25"
+    ],
+    "premium": [
+      "glm-5-non-reasoning",
+      "doubao-seed-code",
+      "k-exaone",
+      "gemini-2-5-pro-03-25"
+    ]
+  }
+}

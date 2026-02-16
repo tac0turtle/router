@@ -1,0 +1,68 @@
+name: Model Tracker
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Monday 9am UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      - name: Run tracker
+        id: tracker
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+        run: |
+          bun run src/tracker/index.ts --save 2>&1 | tee tracker-output.txt
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet config/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE=$(date +%Y-%m-%d)
+          BRANCH="tracker/update-${DATE}"
+          git checkout -b "$BRANCH"
+          git add config/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: model tracker update ${DATE}"
+          git push origin "$BRANCH"
+
+          CHANGELOG_FILE="config/changelog/${DATE}.md"
+          if [ -f "$CHANGELOG_FILE" ]; then
+            gh pr create \
+              --title "[Tracker] Model updates ${DATE}" \
+              --body-file "$CHANGELOG_FILE" \
+              --base main \
+              --head "$BRANCH"
+          else
+            gh pr create \
+              --title "[Tracker] Model updates ${DATE}" \
+              --body "Model tracker update for ${DATE}. See config/ for changes." \
+              --base main \
+              --head "$BRANCH"
+          fi

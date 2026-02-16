@@ -1,0 +1,52 @@
+{
+  "name": "eco",
+  "description": "Cost-optimized routing. Relaxed intelligence thresholds for maximum savings.",
+  "strategy": "minimize_cost",
+  "tiers": {
+    "simple": [
+      "devstral-2",
+      "devstral-small-2",
+      "deepseek-r1-qwen3-8b",
+      "falcon-h1r-7b",
+      "solar-open-100b-reasoning",
+      "llama-3-3-nemotron-super-49b-reasoning",
+      "step3-vl-10b"
+    ],
+    "medium": [
+      "devstral-2",
+      "devstral-small-2",
+      "deepseek-r1-qwen3-8b",
+      "falcon-h1r-7b",
+      "solar-open-100b-reasoning",
+      "llama-3-3-nemotron-super-49b-reasoning",
+      "step3-vl-10b"
+    ],
+    "complex": [
+      "devstral-2",
+      "devstral-small-2",
+      "solar-open-100b-reasoning",
+      "llama-3-3-nemotron-super-49b-reasoning",
+      "k-exaone",
+      "k-exaone-non-reasoning",
+      "ernie-5-0-thinking-preview"
+    ],
+    "reasoning": [
+      "llama-3-3-nemotron-super-49b-reasoning",
+      "k-exaone",
+      "k-exaone-non-reasoning",
+      "ernie-5-0-thinking-preview",
+      "motif-2-12-7b",
+      "k2-v2",
+      "k2-v2-medium"
+    ],
+    "premium": [
+      "k-exaone",
+      "ernie-5-0-thinking-preview",
+      "glm-5-non-reasoning",
+      "apriel-v1-6-15b-thinker",
+      "doubao-seed-code",
+      "gemini-2-5-pro-03-25",
+      "apriel-v1-5-15b-thinker"
+    ]
+  }
+}

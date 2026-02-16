@@ -1,0 +1,30 @@
+{
+  "calibration": {
+    "method": "auto",
+    "lastCalibrated": "2026-02-16T10:23:08.322Z",
+    "modelCount": 221
+  },
+  "tiers": {
+    "simple": {
+      "maxBlendedCost": 0.43,
+      "minIntelligence": 15.6
+    },
+    "medium": {
+      "maxBlendedCost": 1,
+      "minIntelligence": 18.1
+    },
+    "complex": {
+      "maxBlendedCost": 3.5,
+      "minIntelligence": 22.1
+    },
+    "reasoning": {
+      "maxBlendedCost": 3.5,
+      "minIntelligence": 22.1,
+      "minMathIndex": 53.07
+    },
+    "premium": {
+      "maxBlendedCost": null,
+      "minIntelligence": 30.8
+    }
+  }
+}

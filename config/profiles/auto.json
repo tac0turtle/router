@@ -1,0 +1,52 @@
+{
+  "name": "auto",
+  "description": "Pareto-optimal routing. Cheapest model that meets tier intelligence bar.",
+  "strategy": "cost_efficiency",
+  "tiers": {
+    "simple": [
+      "devstral-2",
+      "k-exaone",
+      "glm-5-non-reasoning",
+      "mimo-v2-0206",
+      "deepseek-v3-2-reasoning",
+      "devstral-small-2",
+      "deepseek-r1-qwen3-8b"
+    ],
+    "medium": [
+      "devstral-2",
+      "k-exaone",
+      "glm-5-non-reasoning",
+      "mimo-v2-0206",
+      "deepseek-v3-2-reasoning",
+      "minimax-m2-5",
+      "devstral-small-2"
+    ],
+    "complex": [
+      "k-exaone",
+      "glm-5-non-reasoning",
+      "mimo-v2-0206",
+      "deepseek-v3-2-reasoning",
+      "minimax-m2-5",
+      "gemini-3-flash-reasoning",
+      "kimi-k2-5"
+    ],
+    "reasoning": [
+      "k-exaone",
+      "deepseek-v3-2-reasoning",
+      "gemini-3-flash-reasoning",
+      "ernie-5-0-thinking-preview",
+      "mi-dm-k-2-5-pro-dec28",
+      "hyperclova-x-seed-think-32b",
+      "apriel-v1-6-15b-thinker"
+    ],
+    "premium": [
+      "k-exaone",
+      "glm-5-non-reasoning",
+      "mimo-v2-0206",
+      "deepseek-v3-2-reasoning",
+      "minimax-m2-5",
+      "gemini-3-flash-reasoning",
+      "kimi-k2-5"
+    ]
+  }
+}
